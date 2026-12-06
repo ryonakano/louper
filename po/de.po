@@ -3,20 +3,21 @@
 # This file is distributed under the same license as the com.github.ryonakano.louper package.
 # J. Lavoie <j.lavoie@net-c.ca>, 2022.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2024.
+# FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: com.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-07 22:01+0900\n"
-"PO-Revision-Date: 2024-03-22 06:45+0000\n"
-"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
+"PO-Revision-Date: 2026-12-06 23:51+0000\n"
+"Last-Translator: FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/rosp/louper/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: data/louper.desktop.in:2
 msgid "Louper"
@@ -24,55 +25,61 @@ msgstr "Louper"
 
 #: data/louper.desktop.in:3
 msgid "Text Magnification App"
-msgstr ""
+msgstr "Textvergrößerungsprogramm"
 
 #: data/louper.desktop.in:4 data/louper.metainfo.xml.in.in:11
 msgid "Magnify the selected text"
-msgstr ""
+msgstr "Markierten Text vergrößern"
 
 #: data/louper.desktop.in:10
 msgid "Zoom;Copy;"
-msgstr ""
+msgstr "Vergrößern;Kopieren;"
 
 #: data/louper.metainfo.xml.in.in:13
 msgid "A text magnification app that helps you zoom the selected text."
 msgstr ""
+"Mit diesem Programm können Sie sich markierte Texte ganz einfach vergrößert "
+"anzeigen lassen."
 
 #: data/louper.metainfo.xml.in.in:16
 msgid ""
 "Select the text you want to magnify and just launch the app! The app shows "
 "the selected text in huge size."
 msgstr ""
+"Markieren Sie den gewünschten Text und starten Sie anschließend das "
+"Programm. Der Text erscheint dann in deutlich vergrößerter Schrift."
 
 #: data/louper.metainfo.xml.in.in:19
 msgid "Other features include:"
-msgstr ""
+msgstr "Funktionen (u. a.):"
 
 #: data/louper.metainfo.xml.in.in:23
 msgid ""
 "Select some part of the magnified text and press Ctrl+C or perform secondary "
 "click to copy it"
-msgstr ""
+msgstr "Textausschnitte per Strg+C oder Rechtsklick kopieren"
 
 #: data/louper.metainfo.xml.in.in:24
 msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
-msgstr ""
+msgstr "Programm per Esc, Strg+Q oder durch Verlassen des Fensters schließen"
 
 #: data/louper.metainfo.xml.in.in:30
 msgid "Zoom in what you like to read"
-msgstr ""
+msgstr "Vergrößern Sie den Text, den Sie lesen möchten"
 
 #: src/louper-application.c:31
 msgid "Keep the app window open when unfocused"
-msgstr ""
+msgstr "Offenhaltung des Programmfensters auch bei fehlendem Fokus"
 
 #: src/louper-application.c:35
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr ""
+"Festlegung des zu vergrößernden Textes (andernfalls wird der Inhalt der "
+"Zwischenablage verwendet)"
 
 #: src/louper-application.c:35
 msgid "TEXT"
-msgstr ""
+msgstr "TEXT"
 
 #~ msgid "Ryo Nakano"
 #~ msgstr "Ryo Nakano"
