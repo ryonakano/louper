@@ -80,6 +80,18 @@ foreach arg: c_args
 endforeach
 add_project_arguments(project_c_args, language: 'c')
 
+granite_dep = dependency('granite-7', version: '>= 7.2.0', required: get_option('granite'))
+if granite_dep.found()
+  add_project_arguments('-DUSE_GRANITE', language: 'c')
+endif
+
+dependencies = [
+  dependency('glib-2.0', version: '>= 2.74'),
+  granite_dep,
+  dependency('gtk4', version: '>= 4.12'),
+  dependency('libadwaita-1'),
+]
+
 subdir('data')
 subdir('po')
 subdir('src')

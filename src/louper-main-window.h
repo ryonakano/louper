@@ -5,12 +5,12 @@
 
 #pragma once
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
 
 G_BEGIN_DECLS
 
 #define LOUPER_TYPE_MAIN_WINDOW (louper_main_window_get_type ())
-G_DECLARE_FINAL_TYPE (LouperMainWindow, louper_main_window, LOUPER, MAIN_WINDOW, GtkApplicationWindow)
+G_DECLARE_FINAL_TYPE (LouperMainWindow, louper_main_window, LOUPER, MAIN_WINDOW, AdwApplicationWindow)
 
 extern LouperMainWindow *louper_main_window_new (void);
 

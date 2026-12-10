@@ -5,10 +5,8 @@
 
 #include "louper-main-window.h"
 
-#include <granite-7/granite-7.h>
-
 struct _LouperMainWindow {
-    GtkApplicationWindow        parent_instance;
+    AdwApplicationWindow        parent_instance;
 
     gboolean                    keep_open;
     const char                 *text;
@@ -18,7 +16,7 @@ struct _LouperMainWindow {
     GtkWidget                  *magnified_label;
 };
 
-G_DEFINE_FINAL_TYPE (LouperMainWindow, louper_main_window, GTK_TYPE_APPLICATION_WINDOW)
+G_DEFINE_FINAL_TYPE (LouperMainWindow, louper_main_window, ADW_TYPE_APPLICATION_WINDOW)
 
 static void
 calculate_size (LouperMainWindow *self,
