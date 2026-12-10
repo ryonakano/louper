@@ -4,38 +4,36 @@
  */
 
 using Gtk 4.0;
+using Adw 1;
 
-template $LouperMainWindow : ApplicationWindow {
+template $LouperMainWindow : Adw.ApplicationWindow {
     resizable: false;
     title: "Louper";
 
-    [titlebar]
-    HeaderBar {
-        show-title-buttons: true;
-        // Create a dummy Gtk.Box for the blank title
-        title-widget: Box {};
-        styles [
-            "flat",
-        ]
-    }
-
-    Box {
-        orientation: vertical;
-        spacing: 0;
-
-        Label magnified_label {
-            margin-top: 24;
-            margin-bottom: 24;
-            margin-start: 12;
-            margin-end: 12;
-            selectable: true;
-            wrap: true;
-            wrap-mode: word_char;
-            styles [
-                "magnified-text",
-            ]
+    content: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {
+            show-start-title-buttons: true;
+            show-end-title-buttons: true;
+            // Create a dummy Gtk.Box for the blank title
+            title-widget: Box {};
         }
-    }
+
+        content: Adw.Bin {
+            Label magnified_label {
+                margin-top: 24;
+                margin-bottom: 24;
+                margin-start: 12;
+                margin-end: 12;
+                selectable: true;
+                wrap: true;
+                wrap-mode: word_char;
+                styles [
+                    "magnified-text",
+                ]
+            }
+        };
+    };
 
     notify::is-active => $notify_is_active_cb ();
 }

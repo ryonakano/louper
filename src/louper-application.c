@@ -5,19 +5,22 @@
 
 #include "louper-application.h"
 
-#include <glib/gi18n.h>
+#include <adwaita.h>
+#ifdef USE_GRANITE
 #include <granite-7/granite-7.h>
+#endif /* USE_GRANITE */
+#include <glib/gi18n.h>
 
 #include "louper-main-window.h"
+#include "louper-util.h"
 
 struct _LouperApplication {
-    GtkApplication          parent_instance;
+    AdwApplication          parent_instance;
 
     LouperMainWindow       *window;
-    GBinding               *color_scheme_binding;
 };
 
-G_DEFINE_FINAL_TYPE (LouperApplication, louper_application, GTK_TYPE_APPLICATION)
+G_DEFINE_FINAL_TYPE (LouperApplication, louper_application, ADW_TYPE_APPLICATION)
 
 static gboolean optval_keep_open = FALSE;
 static const char *optval_text = nullptr;
@@ -63,53 +66,11 @@ static const GActionEntry action_entries[] = {
     },
 };
 
-static gboolean
-granite_prop_to_gtk_prop (GBinding     *binding,
-                          const GValue *granite_prop,
-                          GValue       *gtk_prop,
-                          void         *user_data)
-{
-    int granite_prop_raw;
-
-    granite_prop_raw = g_value_get_enum (granite_prop);
-    g_value_set_boolean (gtk_prop, granite_prop_raw == GRANITE_SETTINGS_COLOR_SCHEME_DARK);
-
-    return TRUE;
-}
-
-// Follow elementary OS-wide dark preference
 static void
 setup_style (LouperApplication *self)
 {
-    GraniteSettings *granite_settings;
-    GtkSettings *gtk_settings;
-
-    granite_settings = granite_settings_get_default ();
-    if (!granite_settings) {
-        g_warning ("Failed to granite_settings_get_default()");
-        return;
-    }
-
-    gtk_settings = gtk_settings_get_default ();
-    if (!gtk_settings) {
-        g_warning ("Failed to gtk_settings_get_default()");
-        return;
-    }
-
-    /*
-     * The binding created by g_object_bind_property_full() will automatically be removed when either the source
-     * or the target instances are finalized.
-     * Here, however, both of the source (granite_settings) and the target (gtk_settings) instances are unowned
-     * references, thus neither of them are finalized during lifetime of the Application instance.
-     * So we hold a reference to the binding to remove it manually when finalizing Application.
-     */
-    self->color_scheme_binding = g_object_bind_property_full (granite_settings, "prefers-color-scheme",
-                                                              gtk_settings, "gtk-application-prefer-dark-theme",
-                                                              G_BINDING_SYNC_CREATE,
-                                                              granite_prop_to_gtk_prop,
-                                                              nullptr,
-                                                              nullptr,
-                                                              nullptr);
+    // TODO: Bring the code from setup_style() in KonbuCase
+    (void) self;
 }
 
 static void
@@ -134,6 +95,17 @@ louper_application_startup (GApplication *application)
 {
     LouperApplication *self = LOUPER_APPLICATION (application);
 
+#ifdef USE_GRANITE
+        // Use both compile-time and runtime conditions to:
+        //
+        //  * make Granite optional dependency
+        //  * make sure to respect currently running DE
+        if (louper_util_is_pantheon ()) {
+            // Apply elementary stylesheet instead of default Adwaita stylesheet
+            granite_init ();
+        }
+#endif /* USE_GRANITE */
+
     G_APPLICATION_CLASS (louper_application_parent_class)->startup (application);
 
     setup_style (self);
@@ -144,7 +116,8 @@ louper_application_dispose (GObject *object)
 {
     LouperApplication *self = LOUPER_APPLICATION (object);
 
-    g_clear_pointer (&self->color_scheme_binding, g_binding_unbind);
+    // TODO: Bring the code to free self->style_manager from kc_application_dispose() in KonbuCase
+    (void) self;
 
     G_OBJECT_CLASS (louper_application_parent_class)->dispose (object);
 }
@@ -171,7 +144,6 @@ louper_application_init (LouperApplication *self)
     };
 
     self->window = nullptr;
-    self->color_scheme_binding = nullptr;
 
     g_application_add_main_option_entries (G_APPLICATION (self), app_options);
 

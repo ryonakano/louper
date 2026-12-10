@@ -5,12 +5,12 @@
 
 #pragma once
 
-#include <gtk/gtk.h>
+#include <adwaita.h>
 
 G_BEGIN_DECLS
 
 #define LOUPER_TYPE_APPLICATION (louper_application_get_type ())
-G_DECLARE_FINAL_TYPE (LouperApplication, louper_application, LOUPER, APPLICATION, GtkApplication)
+G_DECLARE_FINAL_TYPE (LouperApplication, louper_application, LOUPER, APPLICATION, AdwApplication)
 
 extern LouperApplication *louper_application_new (void);
 

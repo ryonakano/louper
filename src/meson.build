@@ -10,6 +10,7 @@ sources = files(
   'main.c',
   'louper-application.c',
   'louper-main-window.c',
+  'louper-util.c',
 )
 
 blueprints = custom_target('blueprints',
@@ -35,12 +36,6 @@ asresources = gnome.compile_resources(
   source_dir: 'data',
   c_name: 'as',
 )
-
-dependencies = [
-  dependency('glib-2.0', version: '>= 2.74'),
-  dependency('granite-7'),
-  dependency('gtk4', version: '>= 4.12'),
-]
 
 executable(
   meson.project_name(),
