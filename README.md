@@ -1,5 +1,7 @@
 # Louper
-![app screenshot](data/screenshots/pantheon/screenshot.png)
+![App window in the light mode](data/screenshots/pantheon/screenshot-light.png#gh-light-mode-only)
+
+![App window in the dark mode](data/screenshots/pantheon/screenshot-dark.png#gh-dark-mode-only)
 
 Louper is a text magnification app that helps you zoom the selected text.
 

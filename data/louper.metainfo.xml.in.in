@@ -27,8 +27,13 @@
 
   <screenshots>
     <screenshot type="default" environment="@DE@">
-      <caption>Zoom in what you like to read</caption>
-      <image>https://raw.githubusercontent.com/ryonakano/louper/@VERSION@/data/screenshots/@DE@/screenshot.png</image>
+      <caption>App window in the light mode</caption>
+      <image>https://raw.githubusercontent.com/ryonakano/louper/@VERSION@/data/screenshots/@DE@/screenshot-light.png</image>
+    </screenshot>
+
+    <screenshot environment="@DE@:dark">
+      <caption>App window in the dark mode</caption>
+      <image>https://raw.githubusercontent.com/ryonakano/louper/@VERSION@/data/screenshots/@DE@/screenshot-dark.png</image>
     </screenshot>
   </screenshots>
 
