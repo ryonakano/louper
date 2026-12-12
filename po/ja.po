@@ -3,12 +3,13 @@
 # This file is distributed under the same license as the io.github.ryonakano.louper package.
 # Ryo Nakano <ryonakaknock3@gmail.com>, 2021, 2022, 2024, 2026.
 # Anonymous <anonymous@users.noreply.hosted.weblate.org>, 2026.
+# Fill read-only add-on <noreply-addon-fill@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 19:27+0900\n"
-"PO-Revision-Date: 2026-12-12 10:31+0000\n"
+"POT-Creation-Date: 2026-12-12 22:48+0900\n"
+"PO-Revision-Date: 2026-12-12 13:50+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/rosp/louper/ja/>"
 "\n"
@@ -21,7 +22,7 @@ msgstr ""
 
 #: data/louper.desktop.in.in:2
 msgid "@APP_NAME@"
-msgstr ""
+msgstr "@APP_NAME@"
 
 #: data/louper.desktop.in.in:3
 msgid "Text Magnification App"
@@ -94,8 +95,29 @@ msgstr "テキスト"
 msgid "translator-credits"
 msgstr "Ryo Nakano <ryonakaknock3@gmail.com>"
 
-#~ msgid "Louper"
-#~ msgstr "Louper"
+#: src/louper-main-window.blp:11
+msgid "_Style"
+msgstr "スタイル(_S)"
+
+#: src/louper-main-window.blp:14
+msgid "S_ystem"
+msgstr "システム(_Y)"
+
+#: src/louper-main-window.blp:19
+msgid "_Light"
+msgstr "ライト(_L)"
+
+#: src/louper-main-window.blp:24
+msgid "_Dark"
+msgstr "ダーク(_D)"
+
+#: src/louper-main-window.blp:31
+msgid "_About Louper"
+msgstr "Louper について(_A)"
+
+#: src/louper-main-window.blp:50
+msgid "Main Menu"
+msgstr "メインメニュー"
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "読みたいテキストを拡大します"

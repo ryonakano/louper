@@ -2,15 +2,15 @@
 # Copyright (C) 2021-2026 Ryo Nakano
 # This file is distributed under the same license as the io.github.ryonakano.louper package.
 # தமிழ்நேரம் <anishprabu.t@gmail.com>, 2025.
-# Fill read-only add-on <noreply-addon-fill@weblate.org>, 2025.
+# Fill read-only add-on <noreply-addon-fill@weblate.org>, 2025, 2026.
 # தமிழ்நேரம் <tamilneram247@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 19:27+0900\n"
-"PO-Revision-Date: 2026-12-12 10:00+0000\n"
-"Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
+"POT-Creation-Date: 2026-12-12 22:48+0900\n"
+"PO-Revision-Date: 2026-12-12 13:49+0000\n"
+"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/rosp/louper/ta/>\n"
 "Language: ta\n"
 "MIME-Version: 1.0\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/louper.desktop.in.in:2
 msgid "@APP_NAME@"
-msgstr ""
+msgstr "@APP_NAME@"
 
 #: data/louper.desktop.in.in:3
 msgid "Text Magnification App"
@@ -94,8 +94,30 @@ msgstr ""
 msgid "translator-credits"
 msgstr ""
 
-#~ msgid "Louper"
-#~ msgstr "Louper"
+#: src/louper-main-window.blp:11
+msgid "_Style"
+msgstr ""
+
+#: src/louper-main-window.blp:14
+msgid "S_ystem"
+msgstr ""
+
+#: src/louper-main-window.blp:19
+msgid "_Light"
+msgstr ""
+
+#: src/louper-main-window.blp:24
+msgid "_Dark"
+msgstr ""
+
+#: src/louper-main-window.blp:31
+#, fuzzy
+msgid "_About Louper"
+msgstr "Louper"
+
+#: src/louper-main-window.blp:50
+msgid "Main Menu"
+msgstr ""
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "நீங்கள் படிக்க விரும்புவதை பெரிதாக்கவும்"
