@@ -50,7 +50,7 @@
   <url type="vcs-browser">https://github.com/ryonakano/louper</url>
   <url type="translate">https://hosted.weblate.org/projects/rosp</url>
 
-  <developer id="com.github.ryonakano">
+  <developer id="io.github.ryonakano">
     <name translate="no">Ryo Nakano</name>
   </developer>
 
