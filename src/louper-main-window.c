@@ -5,6 +5,8 @@
 
 #include "louper-main-window.h"
 
+#include "louper-util.h"
+
 struct _LouperMainWindow {
     AdwApplicationWindow        parent_instance;
 
@@ -13,10 +15,46 @@ struct _LouperMainWindow {
     gboolean                    is_label_updated;
     unsigned int                destroy_timeout_id;
 
+    GMenu                      *main_menu;
     GtkWidget                  *magnified_label;
 };
 
 G_DEFINE_FINAL_TYPE (LouperMainWindow, louper_main_window, ADW_TYPE_APPLICATION_WINDOW)
+
+/*
+ * Inspired from Epiphany
+ * https://gitlab.gnome.org/GNOME/epiphany/-/blob/51.1/src/ephy-page-menu-button.c#L40
+ */
+static gboolean
+remove_menu_item (GMenu          *menu,
+                  const char     *action_name)
+{
+    GMenuModel *menu_model = G_MENU_MODEL (menu);
+    int n_items;
+    int i;
+    gboolean found_attr;
+    g_autofree char *item_action = nullptr;
+
+    n_items = g_menu_model_get_n_items (menu_model);
+
+    for (i = 0; i < n_items; i++) {
+        found_attr = g_menu_model_get_item_attribute (menu_model,
+                                                      i,
+                                                      G_MENU_ATTRIBUTE_ACTION,
+                                                      "s",
+                                                      &item_action);
+        if (!found_attr) {
+            continue;
+        }
+
+        if (g_strcmp0 (item_action, action_name) == 0) {
+            g_menu_remove (menu, i);
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
 
 static void
 calculate_size (LouperMainWindow *self,
@@ -172,6 +210,7 @@ louper_main_window_class_init (LouperMainWindowClass *klass)
     widget_class->state_flags_changed = louper_main_window_state_flags_changed;
 
     gtk_widget_class_set_template_from_resource (widget_class, "/io/github/ryonakano/louper/louper-main-window.ui");
+    gtk_widget_class_bind_template_child (widget_class, LouperMainWindow, main_menu);
     gtk_widget_class_bind_template_child (widget_class, LouperMainWindow, magnified_label);
     gtk_widget_class_bind_template_callback (widget_class, notify_is_active_cb);
 
@@ -192,6 +231,14 @@ louper_main_window_init (LouperMainWindow *self)
     gtk_widget_init_template (GTK_WIDGET (self));
 
     display = gtk_widget_get_display (GTK_WIDGET (self));
+
+    if (louper_util_is_pantheon ()) {
+        /*
+         * Pantheon prefers AppCenter instead of an about dialog for app details,
+         * so prevent the menu item to access it from being shown on Pantheon
+         */
+        remove_menu_item (self->main_menu, "app.about");
+    }
 
     calculate_size (self, display);
 

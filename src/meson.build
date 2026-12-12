@@ -1,7 +1,10 @@
 config_data = configuration_data()
 config_data.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
 config_data.set_quoted('GETTEXT_PACKAGE', meson.project_name())
+config_data.set_quoted('APP_NAME', app_name)
 config_data.set_quoted('APP_ID', app_id)
+config_data.set_quoted('APP_VERSION', app_version)
+config_data.set_quoted('RESOURCE_PREFIX', '/' + meson.project_name().replace('.', '/'))
 config_file = configure_file(
   output: 'config.h',
   configuration: config_data,
@@ -29,10 +32,19 @@ blueprints = custom_target('blueprints',
   ],
 )
 
+gresource_conf = configuration_data()
+gresource_conf.set('APP_ID', app_id)
+gresource_file_in = configure_file(
+  input: 'louper.gresource.xml.in',
+  output: '@0@.gresource.xml'.format(app_id),
+  configuration: gresource_conf,
+)
+
 asresources = gnome.compile_resources(
   'as-resources',
-  'louper.gresource.xml',
+  gresource_file_in,
   dependencies: [
+    appstream_file,
     blueprints,
   ],
   source_dir: 'data',
