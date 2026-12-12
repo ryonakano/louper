@@ -235,7 +235,7 @@ louper_main_window_init (LouperMainWindow *self)
     if (louper_util_is_pantheon ()) {
         /*
          * Pantheon prefers AppCenter instead of an about dialog for app details,
-         * so prevent it from being shown on Pantheon
+         * so prevent the menu item to access it from being shown on Pantheon
          */
         remove_menu_item (self->main_menu, "app.about");
     }
