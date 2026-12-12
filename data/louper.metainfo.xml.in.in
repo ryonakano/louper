@@ -26,9 +26,9 @@
   </description>
 
   <screenshots>
-    <screenshot type="default">
+    <screenshot type="default" environment="@DE@">
       <caption>Zoom in what you like to read</caption>
-      <image>https://raw.githubusercontent.com/ryonakano/louper/@VERSION@/data/Screenshot.png</image>
+      <image>https://raw.githubusercontent.com/ryonakano/louper/@VERSION@/data/screenshots/@DE@/screenshot.png</image>
     </screenshot>
   </screenshots>
 

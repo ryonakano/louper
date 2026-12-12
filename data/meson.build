@@ -30,6 +30,8 @@ appstream_conf = configuration_data()
 appstream_conf.set('APP_NAME', app_name)
 appstream_conf.set('APP_ID', app_id)
 appstream_conf.set('GETTEXT_PACKAGE', meson.project_name())
+# Use screenshots taken on Pantheon, which is a publishing requirement for AppCenter, if build with granite.
+appstream_conf.set('DE', get_option('granite').enabled() ? 'pantheon' : 'gnome')
 appstream_conf.set('VERSION', meson.project_version())
 appstream_file_in = configure_file(
   input: 'louper.metainfo.xml.in.in',
