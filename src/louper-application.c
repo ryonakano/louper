@@ -54,6 +54,39 @@ static const GOptionEntry app_options[] = {
 };
 
 static void
+on_about_activate (GSimpleAction *action,
+                   GVariant      *parameter,
+                   void          *user_data)
+{
+    LouperApplication *self = LOUPER_APPLICATION (user_data);
+    AdwDialog *about_dialog;
+    // List of maintainers
+    const char *developers[] = {
+        "Ryo Nakano <ryonakaknock3@gmail.com>",
+        nullptr
+    };
+    // List of icon authors
+    const char *artists[] = {
+        "hanaral https://github.com/hanaral",
+        nullptr
+    };
+
+    about_dialog = adw_about_dialog_new_from_appdata (RESOURCE_PREFIX "/" APP_ID ".metainfo.xml", nullptr);
+    adw_about_dialog_set_version (ADW_ABOUT_DIALOG (about_dialog), APP_VERSION);
+    adw_about_dialog_set_copyright (ADW_ABOUT_DIALOG (about_dialog), "© 2021-2026 Ryo Nakano");
+    adw_about_dialog_set_developers (ADW_ABOUT_DIALOG (about_dialog), developers);
+    adw_about_dialog_set_artists (ADW_ABOUT_DIALOG (about_dialog), artists);
+    ///TRANSLATORS: A newline-separated list of translators. Don't translate literally.
+    ///You can optionally add your name if you want, plus you may add your email address or website.
+    ///e.g.:
+    ///John Doe
+    ///John Doe <john-doe@example.com>
+    ///John Doe https://example.com
+    adw_about_dialog_set_translator_credits (ADW_ABOUT_DIALOG (about_dialog), _("translator-credits"));
+    adw_dialog_present (about_dialog, GTK_WIDGET (self->window));
+}
+
+static void
 on_quit_activate (GSimpleAction *action,
                   GVariant      *parameter,
                   void          *user_data)
@@ -66,6 +99,10 @@ on_quit_activate (GSimpleAction *action,
 }
 
 static const GActionEntry action_entries[] = {
+    {
+        .name       = "about",
+        .activate   = on_about_activate,
+    },
     {
         .name       = "quit",
         .activate   = on_quit_activate,
@@ -279,5 +316,6 @@ louper_application_new (void)
     return g_object_new (LOUPER_TYPE_APPLICATION,
                          "application-id", APP_ID,
                          "flags", G_APPLICATION_DEFAULT_FLAGS,
+                         "resource-base-path", RESOURCE_PREFIX,
                          nullptr);
 }
