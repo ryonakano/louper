@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema path="/io/github/ryonakano/louper/" id="@APP_ID@">
+    <key name="color-scheme" type="s">
+      <choices>
+        <choice value="default"/>
+        <choice value="force-light"/>
+        <choice value="force-dark"/>
+      </choices>
+
+      <default>'default'</default>
+      <summary>Color scheme</summary>
+      <description>Whether to show the window in a dark style or not</description>
+    </key>
+  </schema>
+</schemalist>

@@ -6,6 +6,28 @@
 using Gtk 4.0;
 using Adw 1;
 
+menu main_menu {
+    submenu {
+        label: _("_Style");
+
+        item {
+            label: _("S_ystem");
+            action: "app.color-scheme";
+            target: "default";
+        }
+        item {
+            label: _("_Light");
+            action: "app.color-scheme";
+            target: "force-light";
+        }
+        item {
+            label: _("_Dark");
+            action: "app.color-scheme";
+            target: "force-dark";
+        }
+    }
+}
+
 template $LouperMainWindow : Adw.ApplicationWindow {
     resizable: false;
     title: "Louper";
@@ -17,6 +39,14 @@ template $LouperMainWindow : Adw.ApplicationWindow {
             show-end-title-buttons: true;
             // Create a dummy Gtk.Box for the blank title
             title-widget: Box {};
+
+            [end]
+            Gtk.MenuButton {
+                tooltip-text: _("Main Menu");
+                icon-name: "open-menu";
+                menu-model: main_menu;
+                primary: true;
+            }
         }
 
         content: Adw.Bin {

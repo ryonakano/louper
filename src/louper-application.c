@@ -13,6 +13,8 @@
 #endif /* USE_GRANITE */
 #include <glib/gi18n.h>
 
+#include "louper-common.h"
+#include "louper-convert.h"
 #include "louper-main-window.h"
 #include "louper-util.h"
 
@@ -20,6 +22,8 @@ struct _LouperApplication {
     AdwApplication          parent_instance;
 
     LouperMainWindow       *window;
+    GSettings              *settings;
+    AdwStyleManager        *style_manager;
 };
 
 G_DEFINE_FINAL_TYPE (LouperApplication, louper_application, ADW_TYPE_APPLICATION)
@@ -68,11 +72,112 @@ static const GActionEntry action_entries[] = {
     },
 };
 
+static gboolean
+gaction_state_to_adw_scheme (GBinding     *binding,
+                             const GValue *gaction_state,
+                             GValue       *adw_scheme,
+                             void         *user_data)
+{
+    g_autoptr(GVariant) gaction_state_variant = nullptr;
+    const char *gaction_state_str;
+    AdwColorScheme adw_scheme_enum;
+
+    gaction_state_variant = g_value_dup_variant (gaction_state);
+    if (!gaction_state_variant) {
+        g_warning ("Failed to g_value_dup_variant()");
+        return FALSE;
+    }
+
+    gaction_state_str = g_variant_get_string (gaction_state_variant, nullptr);
+    adw_scheme_enum = louper_convert_to_adw_scheme (gaction_state_str);
+    g_value_set_enum (adw_scheme, adw_scheme_enum);
+
+    return TRUE;
+}
+
+static gboolean
+adw_scheme_to_gaction_state (GBinding     *binding,
+                             const GValue *adw_scheme,
+                             GValue       *gaction_state,
+                             void         *user_data)
+{
+    AdwColorScheme adw_scheme_enum;
+    const char *gaction_state_str;
+
+    adw_scheme_enum = g_value_get_enum (adw_scheme);
+    gaction_state_str = louper_convert_to_str_scheme (adw_scheme_enum);
+    g_value_set_variant (gaction_state, g_variant_new_string (gaction_state_str));
+
+    return TRUE;
+}
+
+static gboolean
+settings_color_scheme_get_mapping (GValue   *adw_scheme,
+                                   GVariant *gschema_scheme,
+                                   void     *user_data)
+{
+    const char *gschema_scheme_str;
+    AdwColorScheme adw_scheme_enum;
+
+    gschema_scheme_str = g_variant_get_string (gschema_scheme, nullptr);
+    adw_scheme_enum = louper_convert_to_adw_scheme (gschema_scheme_str);
+    g_value_set_enum (adw_scheme, adw_scheme_enum);
+
+    return TRUE;
+}
+
+static GVariant *
+settings_color_scheme_set_mapping (const GValue       *adw_scheme,
+                                   const GVariantType *expected_type,
+                                   void               *user_data)
+{
+    AdwColorScheme adw_scheme_enum;
+    const char *gschema_scheme_str;
+    GVariant *gschema_scheme_variant;
+
+    adw_scheme_enum = g_value_get_enum (adw_scheme);
+    gschema_scheme_str = louper_convert_to_str_scheme (adw_scheme_enum);
+    gschema_scheme_variant = g_variant_new_string (gschema_scheme_str);
+
+    return gschema_scheme_variant;
+}
+
+/*
+ * Makes it possible to change app style with `app.color-scheme` action
+ * and remembers its preferences to app settings.
+ *
+ * Inspired from Rnote:
+ * https://github.com/flxzt/rnote/blob/v0.9.4/crates/rnote-ui/src/app/appactions.rs#L11-L36
+ * https://github.com/flxzt/rnote/blob/v0.9.4/crates/rnote-ui/src/appwindow/appsettings.rs#L14-L28
+ */
 static void
 setup_style (LouperApplication *self)
 {
-    // TODO: Bring the code from setup_style() in KonbuCase
-    (void) self;
+    g_autoptr(GSimpleAction) style_action = nullptr;
+
+    self->style_manager = adw_application_get_style_manager (ADW_APPLICATION (self));
+
+    style_action = g_simple_action_new_stateful ("color-scheme",
+                                                 G_VARIANT_TYPE_STRING,
+                                                 g_variant_new_string (LOUPER_COLOR_SCHEME_DEFAULT));
+
+    g_object_bind_property_full (G_OBJECT (style_action), "state",
+                                 G_OBJECT (self->style_manager), "color-scheme",
+                                 G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE,
+                                 gaction_state_to_adw_scheme,
+                                 adw_scheme_to_gaction_state,
+                                 nullptr,
+                                 nullptr);
+
+    g_settings_bind_with_mapping (self->settings, "color-scheme",
+                                  G_OBJECT (self->style_manager), "color-scheme",
+                                  G_SETTINGS_BIND_DEFAULT,
+                                  settings_color_scheme_get_mapping,
+                                  settings_color_scheme_set_mapping,
+                                  nullptr,
+                                  nullptr);
+
+    g_action_map_add_action (G_ACTION_MAP (self), G_ACTION (style_action));
 }
 
 static void
@@ -118,8 +223,21 @@ louper_application_dispose (GObject *object)
 {
     LouperApplication *self = LOUPER_APPLICATION (object);
 
-    // TODO: Bring the code to free self->style_manager from kc_application_dispose() in KonbuCase
-    (void) self;
+    // self->window should be already freed
+
+    if (self->style_manager) {
+        /*
+         * g_settings_bind() and its families takes a ref of the object that bind with the settings
+         * and the lifecycle of the binding is tied to the object.
+         * Here, however, the object (AdwApplication:style-manager) is unowned reference, thus it won't be released
+         * during lifetime of the Application instance.
+         * So, remove the binding manually when finalizing Application to unref the object.
+         */
+        g_settings_unbind (self->style_manager, "color-scheme");
+        self->style_manager = nullptr;
+    }
+
+    g_clear_object (&self->settings);
 
     G_OBJECT_CLASS (louper_application_parent_class)->dispose (object);
 }
@@ -145,7 +263,9 @@ louper_application_init (LouperApplication *self)
         nullptr
     };
 
+    self->settings = g_settings_new (APP_ID);
     self->window = nullptr;
+    self->style_manager = nullptr;
 
     g_application_add_main_option_entries (G_APPLICATION (self), app_options);
 
