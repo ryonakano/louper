@@ -65,6 +65,18 @@
     even if translators translated all of them, which is not worthy.
   -->
   <releases>
+    <release version="3.1.0" date="2026-12-12" urgency="medium">
+      <description translate="no">
+        <p>
+          This release includes many under-the-hood changes, but few user-facing changes:
+        </p>
+        <ul>
+          <li>Add style menu</li>
+          <li>Update translations</li>
+        </ul>
+      </description>
+    </release>
+
     <release version="3.0.2" date="2026-10-03" urgency="low">
       <description translate="no">
         <ul>

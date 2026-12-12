@@ -1,7 +1,7 @@
 project(
   'io.github.ryonakano.louper',
   'c',
-  version: '3.0.2',
+  version: '3.1.0',
   meson_version: '>= 0.58.0',
   default_options: [
     'warning_level=2', # i.e. -Wall -Wextra
