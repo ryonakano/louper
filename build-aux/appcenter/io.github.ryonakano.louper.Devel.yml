@@ -1,0 +1,19 @@
+id: io.github.ryonakano.louper.Devel
+runtime: io.elementary.Platform
+runtime-version: '9.1'
+sdk: io.elementary.Sdk
+command: io.github.ryonakano.louper.Devel
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+modules:
+  - name: louper
+    buildsystem: meson
+    config-opts:
+      - -Dgranite=enabled
+      - -Ddevelopment=true
+    sources:
+      - type: dir
+        path: ../../

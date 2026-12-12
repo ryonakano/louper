@@ -3,6 +3,8 @@
  * SPDX-FileCopyrightText: 2021-2026 Ryo Nakano <ryonakaknock3@gmail.com>
  */
 
+#include "config.h"
+
 #include "louper-application.h"
 
 #include <adwaita.h>
@@ -155,7 +157,7 @@ LouperApplication *
 louper_application_new (void)
 {
     return g_object_new (LOUPER_TYPE_APPLICATION,
-                         "application-id", "io.github.ryonakano.louper",
+                         "application-id", APP_ID,
                          "flags", G_APPLICATION_DEFAULT_FLAGS,
                          nullptr);
 }
