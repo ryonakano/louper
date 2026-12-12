@@ -10,10 +10,7 @@
 struct _LouperMainWindow {
     AdwApplicationWindow        parent_instance;
 
-    gboolean                    keep_open;
     const char                 *text;
-    gboolean                    is_label_updated;
-    unsigned int                destroy_timeout_id;
 
     GMenu                      *main_menu;
     GtkWidget                  *magnified_label;
@@ -141,24 +138,13 @@ notify_is_active_cb (GtkWindow  *window,
 
     is_active = gtk_window_is_active (window);
     if (!is_active) {
-        /*
-         * Do nothing when the window lost focus.
-         * NOTE: We don't close the window here because is-active gets FALSE also when opening the context menu.
-         * We handle it in state_flags_changed instead so that users can use the context menu.
-         */
+        // Do nothing when the window lost focus.
         return;
     }
-
-    if (self->is_label_updated) {
-        // Do nothing if the label text is already set.
-        return;
-    }
-
-    self->is_label_updated = TRUE;
 
     /*
-     * When the window get focused, update the label with the specified text or clipboard content.
-     * NOTE: The reason to update the label after the window get focused is that
+     * When the window gets focused, update the label with the specified text or clipboard content.
+     * NOTE: The reason to update the label after the window gets focused is that
      * getting clipboard content is not allowed until that happens on Wayland.
      * See https://gitlab.gnome.org/GNOME/gtk/-/issues/1874#note_509304
      */
@@ -166,36 +152,8 @@ notify_is_active_cb (GtkWindow  *window,
 }
 
 static void
-louper_main_window_state_flags_changed (GtkWidget     *widget,
-                                        GtkStateFlags  previous_state_flags)
-{
-    LouperMainWindow *self = LOUPER_MAIN_WINDOW (widget);
-    GtkStateFlags current_state_flags;
-
-    current_state_flags = gtk_widget_get_state_flags (widget);
-    if (current_state_flags & GTK_STATE_FLAG_BACKDROP) {
-        if (self->keep_open) {
-            return;
-        }
-
-        /*
-         * Hide first and then destroy the app window when unfocused
-         * because just destroying sometimes seems to cause the wm crashing.
-         * Borrowed from shortcut-overlay by elementary.
-         */
-        gtk_widget_set_visible (widget, FALSE);
-        self->destroy_timeout_id = g_timeout_add_once (250, (GSourceOnceFunc) gtk_window_destroy, GTK_WINDOW (widget));
-    }
-}
-
-static void
 louper_main_window_dispose (GObject *object)
 {
-    LouperMainWindow *self = LOUPER_MAIN_WINDOW (object);
-
-    // Clear destroy timeout to avoid use-after-free of a MainWindow instance
-    g_clear_handle_id (&self->destroy_timeout_id, g_source_remove);
-
     gtk_widget_dispose_template (GTK_WIDGET (object), LOUPER_TYPE_MAIN_WINDOW);
 
     G_OBJECT_CLASS (louper_main_window_parent_class)->dispose (object);
@@ -206,8 +164,6 @@ louper_main_window_class_init (LouperMainWindowClass *klass)
 {
     GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
     GObjectClass *object_class = G_OBJECT_CLASS (klass);
-
-    widget_class->state_flags_changed = louper_main_window_state_flags_changed;
 
     gtk_widget_class_set_template_from_resource (widget_class, "/io/github/ryonakano/louper/louper-main-window.ui");
     gtk_widget_class_bind_template_child (widget_class, LouperMainWindow, main_menu);
@@ -223,10 +179,7 @@ louper_main_window_init (LouperMainWindow *self)
     GdkDisplay *display;
     g_autoptr(GtkCssProvider) cssprovider = nullptr;
 
-    self->keep_open = FALSE;
     self->text = nullptr;
-    self->is_label_updated = FALSE;
-    self->destroy_timeout_id = 0;
 
     gtk_widget_init_template (GTK_WIDGET (self));
 
@@ -246,19 +199,6 @@ louper_main_window_init (LouperMainWindow *self)
     gtk_css_provider_load_from_resource (cssprovider, "/io/github/ryonakano/louper/Application.css");
     gtk_style_context_add_provider_for_display (display, GTK_STYLE_PROVIDER (cssprovider),
                                                 GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
-}
-
-void
-louper_main_window_set_keep_open (LouperMainWindow *self,
-                                  gboolean          keep_open)
-{
-    g_return_if_fail (LOUPER_IS_MAIN_WINDOW (self));
-
-    if (self->keep_open == keep_open) {
-        return;
-    }
-
-    self->keep_open = keep_open;
 }
 
 void

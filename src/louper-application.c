@@ -28,19 +28,9 @@ struct _LouperApplication {
 
 G_DEFINE_FINAL_TYPE (LouperApplication, louper_application, ADW_TYPE_APPLICATION)
 
-static gboolean optval_keep_open = FALSE;
 static const char *optval_text = nullptr;
 
 static const GOptionEntry app_options[] = {
-    {
-        .long_name          = "keep-open",
-        .short_name         = 'k',
-        .flags              = G_OPTION_FLAG_NONE,
-        .arg                = G_OPTION_ARG_NONE,
-        .arg_data           = &optval_keep_open,
-        .description        = N_("Keep the app window open when unfocused"),
-        .arg_description    = nullptr,
-    },
     {
         .long_name          = "text",
         .short_name         = 't',
@@ -228,7 +218,6 @@ louper_application_activate (GApplication *application)
     }
 
     self->window = louper_main_window_new ();
-    louper_main_window_set_keep_open (self->window, optval_keep_open);
     louper_main_window_set_text (self->window, optval_text);
     gtk_window_set_application (GTK_WINDOW (self->window), GTK_APPLICATION (application));
     gtk_window_present (GTK_WINDOW (self->window));
