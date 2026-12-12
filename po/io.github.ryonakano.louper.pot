@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 19:27+0900\n"
+"POT-Creation-Date: 2026-12-12 22:48+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,4 +85,28 @@ msgstr ""
 #. John Doe https://example.com
 #: src/louper-application.c:85
 msgid "translator-credits"
+msgstr ""
+
+#: src/louper-main-window.blp:11
+msgid "_Style"
+msgstr ""
+
+#: src/louper-main-window.blp:14
+msgid "S_ystem"
+msgstr ""
+
+#: src/louper-main-window.blp:19
+msgid "_Light"
+msgstr ""
+
+#: src/louper-main-window.blp:24
+msgid "_Dark"
+msgstr ""
+
+#: src/louper-main-window.blp:31
+msgid "_About Louper"
+msgstr ""
+
+#: src/louper-main-window.blp:50
+msgid "Main Menu"
 msgstr ""

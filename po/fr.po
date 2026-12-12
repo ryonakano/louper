@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 19:27+0900\n"
+"POT-Creation-Date: 2026-12-12 22:48+0900\n"
 "PO-Revision-Date: 2026-12-12 10:00+0000\n"
 "Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/rosp/louper/fr/>\n"
@@ -100,8 +100,30 @@ msgstr ""
 msgid "translator-credits"
 msgstr ""
 
-#~ msgid "Louper"
-#~ msgstr "Louper"
+#: src/louper-main-window.blp:11
+msgid "_Style"
+msgstr ""
+
+#: src/louper-main-window.blp:14
+msgid "S_ystem"
+msgstr ""
+
+#: src/louper-main-window.blp:19
+msgid "_Light"
+msgstr ""
+
+#: src/louper-main-window.blp:24
+msgid "_Dark"
+msgstr ""
+
+#: src/louper-main-window.blp:31
+#, fuzzy
+msgid "_About Louper"
+msgstr "Louper"
+
+#: src/louper-main-window.blp:50
+msgid "Main Menu"
+msgstr ""
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "Zoomez sur ce que vous aimez lire"
