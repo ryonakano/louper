@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 19:27+0900\n"
-"PO-Revision-Date: 2026-12-12 10:00+0000\n"
-"Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Japanese <https://hosted.weblate.org/projects/rosp/louper/ja/"
-">\n"
+"PO-Revision-Date: 2026-12-12 10:31+0000\n"
+"Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/rosp/louper/ja/>"
+"\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -66,11 +66,11 @@ msgstr ""
 
 #: data/louper.metainfo.xml.in.in:30
 msgid "App window in the light mode"
-msgstr ""
+msgstr "ライトモードのアプリウィンドウ"
 
 #: data/louper.metainfo.xml.in.in:35
 msgid "App window in the dark mode"
-msgstr ""
+msgstr "ダークモードのアプリウィンドウ"
 
 #: src/louper-application.c:41
 msgid "Keep the app window open when unfocused"
@@ -92,7 +92,7 @@ msgstr "テキスト"
 #. John Doe https://example.com
 #: src/louper-application.c:85
 msgid "translator-credits"
-msgstr ""
+msgstr "Ryo Nakano <ryonakaknock3@gmail.com>"
 
 #~ msgid "Louper"
 #~ msgstr "Louper"
