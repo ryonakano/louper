@@ -33,7 +33,7 @@ flatpak remote-add --user --if-not-exists appcenter https://flatpak.elementary.i
 To build and install, use `flatpak-builder`, then execute with `flatpak run`:
 
 ```
-flatpak-builder builddir --user --install --force-clean --install-deps-from=appcenter build-aux/appcenter/io.github.ryonakano.louper.yml
+flatpak-builder builddir --user --install --force-clean --install-deps-from=appcenter build-aux/appcenter/io.github.ryonakano.louper.Devel.yml
 flatpak run io.github.ryonakano.louper.Devel
 ```
 

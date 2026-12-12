@@ -29,7 +29,7 @@ jobs:
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           bundle: louper.flatpak
-          manifest-path: build-aux/appcenter/io.github.ryonakano.louper.yml
+          manifest-path: build-aux/appcenter/io.github.ryonakano.louper.Devel.yml
           run-tests: true
           repository-name: appcenter
           repository-url: https://flatpak.elementary.io/repo.flatpakrepo
