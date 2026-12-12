@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:48+0900\n"
+"POT-Creation-Date: 2026-12-13 08:36+0900\n"
 "PO-Revision-Date: 2026-12-12 13:49+0000\n"
 "Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/rosp/louper/ta/>\n"
@@ -60,7 +60,8 @@ msgstr ""
 "நகலெடுக்க இரண்டாம் நிலை சொடுக்கு செய்யவும்"
 
 #: data/louper.metainfo.xml.in.in:24
-msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
+#, fuzzy
+msgid "Press Esc or Ctrl+Q to close the app"
 msgstr "பயன்பாட்டை மூடுவதற்கு தப்பி அல்லது CTRL+Q அல்லது சாளரத்தை ஐச்போகச் அழுத்தவும்"
 
 #: data/louper.metainfo.xml.in.in:30
@@ -71,16 +72,12 @@ msgstr ""
 msgid "App window in the dark mode"
 msgstr ""
 
-#: src/louper-application.c:41
-msgid "Keep the app window open when unfocused"
-msgstr "கவனம் செலுத்தப்படாதபோது பயன்பாட்டு சாளரத்தைத் திறந்து வைக்கவும்"
-
-#: src/louper-application.c:50
+#: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr ""
 "பெரிதாக்க உரை; எதுவும் குறிப்பிடப்படவில்லை என்றால் இடைநிலைப்பலகை பயன்படுத்தப்படுகிறது"
 
-#: src/louper-application.c:51
+#: src/louper-application.c:41
 msgid "TEXT"
 msgstr ""
 
@@ -90,7 +87,7 @@ msgstr ""
 #. John Doe
 #. John Doe <john-doe@example.com>
 #. John Doe https://example.com
-#: src/louper-application.c:85
+#: src/louper-application.c:75
 msgid "translator-credits"
 msgstr ""
 
@@ -118,6 +115,9 @@ msgstr "Louper"
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
 msgstr ""
+
+#~ msgid "Keep the app window open when unfocused"
+#~ msgstr "கவனம் செலுத்தப்படாதபோது பயன்பாட்டு சாளரத்தைத் திறந்து வைக்கவும்"
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "நீங்கள் படிக்க விரும்புவதை பெரிதாக்கவும்"

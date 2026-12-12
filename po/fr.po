@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:48+0900\n"
+"POT-Creation-Date: 2026-12-13 08:36+0900\n"
 "PO-Revision-Date: 2026-12-12 13:49+0000\n"
 "Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
 "Language-Team: French <https://hosted.weblate.org/projects/rosp/louper/fr/>\n"
@@ -64,7 +64,8 @@ msgstr ""
 "effectuez un clic secondaire pour le copier"
 
 #: data/louper.metainfo.xml.in.in:24
-msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
+#, fuzzy
+msgid "Press Esc or Ctrl+Q to close the app"
 msgstr ""
 "Appuyez sur Échap, ou Ctrl + Q, ou cliquez en dehors de l’application pour "
 "la fermer"
@@ -77,17 +78,12 @@ msgstr ""
 msgid "App window in the dark mode"
 msgstr ""
 
-#: src/louper-application.c:41
-msgid "Keep the app window open when unfocused"
-msgstr ""
-"Garder la fenêtre d’application ouverte lorsqu’elle n’est plus focalisée"
-
-#: src/louper-application.c:50
+#: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr ""
 "Texte à agrandir ; le presse-papiers est utilisé si rien n’est spécifié"
 
-#: src/louper-application.c:51
+#: src/louper-application.c:41
 msgid "TEXT"
 msgstr ""
 
@@ -97,7 +93,7 @@ msgstr ""
 #. John Doe
 #. John Doe <john-doe@example.com>
 #. John Doe https://example.com
-#: src/louper-application.c:85
+#: src/louper-application.c:75
 msgid "translator-credits"
 msgstr ""
 
@@ -125,6 +121,10 @@ msgstr "Louper"
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
 msgstr ""
+
+#~ msgid "Keep the app window open when unfocused"
+#~ msgstr ""
+#~ "Garder la fenêtre d’application ouverte lorsqu’elle n’est plus focalisée"
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "Zoomez sur ce que vous aimez lire"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:48+0900\n"
+"POT-Creation-Date: 2026-12-13 08:36+0900\n"
 "PO-Revision-Date: 2026-12-12 13:49+0000\n"
 "Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/rosp/louper/cs/>\n"
@@ -59,7 +59,8 @@ msgstr ""
 "prostředním tlačítkem myši a zkopírujte ho tak"
 
 #: data/louper.metainfo.xml.in.in:24
-msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
+#, fuzzy
+msgid "Press Esc or Ctrl+Q to close the app"
 msgstr ""
 "Stiskněte Esc nebo Ctrl+Q nebo zrušte zaměření okna (kliknutí mimo) a "
 "aplikace se zavře"
@@ -72,16 +73,12 @@ msgstr ""
 msgid "App window in the dark mode"
 msgstr ""
 
-#: src/louper-application.c:41
-msgid "Keep the app window open when unfocused"
-msgstr "Ponechat okno aplikace otevřené i když přijde o zaměření"
-
-#: src/louper-application.c:50
+#: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr ""
 "Text pro přiblížení (pokud není určen žádný, je přiblížen obsah schránky)"
 
-#: src/louper-application.c:51
+#: src/louper-application.c:41
 msgid "TEXT"
 msgstr "TEXT"
 
@@ -91,7 +88,7 @@ msgstr "TEXT"
 #. John Doe
 #. John Doe <john-doe@example.com>
 #. John Doe https://example.com
-#: src/louper-application.c:85
+#: src/louper-application.c:75
 msgid "translator-credits"
 msgstr ""
 
@@ -119,6 +116,9 @@ msgstr "Louper"
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
 msgstr ""
+
+#~ msgid "Keep the app window open when unfocused"
+#~ msgstr "Ponechat okno aplikace otevřené i když přijde o zaměření"
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "Přibližte si co byste chtěli přečíst"

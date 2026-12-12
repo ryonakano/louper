@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:48+0900\n"
+"POT-Creation-Date: 2026-12-13 08:36+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,7 +54,7 @@ msgid ""
 msgstr ""
 
 #: data/louper.metainfo.xml.in.in:24
-msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
+msgid "Press Esc or Ctrl+Q to close the app"
 msgstr ""
 
 #: data/louper.metainfo.xml.in.in:30
@@ -65,15 +65,11 @@ msgstr ""
 msgid "App window in the dark mode"
 msgstr ""
 
-#: src/louper-application.c:41
-msgid "Keep the app window open when unfocused"
-msgstr ""
-
-#: src/louper-application.c:50
+#: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr ""
 
-#: src/louper-application.c:51
+#: src/louper-application.c:41
 msgid "TEXT"
 msgstr ""
 
@@ -83,7 +79,7 @@ msgstr ""
 #. John Doe
 #. John Doe <john-doe@example.com>
 #. John Doe https://example.com
-#: src/louper-application.c:85
+#: src/louper-application.c:75
 msgid "translator-credits"
 msgstr ""
 

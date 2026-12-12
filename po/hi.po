@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 22:48+0900\n"
+"POT-Creation-Date: 2026-12-13 08:36+0900\n"
 "PO-Revision-Date: 2026-12-12 13:49+0000\n"
 "Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/rosp/louper/hi/>\n"
@@ -58,7 +58,8 @@ msgstr ""
 "आवर्धित पाठ का कुछ भाग चुनें और उसे कॉपी करने के लिए Ctrl+C दबाएं या द्वितीयक क्लिक करें"
 
 #: data/louper.metainfo.xml.in.in:24
-msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
+#, fuzzy
+msgid "Press Esc or Ctrl+Q to close the app"
 msgstr "ऐप बंद करने के लिए Esc या Ctrl+Q दबाएं या खिड़की को विकेन्द्रित करें"
 
 #: data/louper.metainfo.xml.in.in:30
@@ -69,16 +70,12 @@ msgstr ""
 msgid "App window in the dark mode"
 msgstr ""
 
-#: src/louper-application.c:41
-msgid "Keep the app window open when unfocused"
-msgstr "विकेन्द्रित होने पर ऐप खिड़की को खुला रखें"
-
-#: src/louper-application.c:50
+#: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr ""
 "जूम इन करने के लिए पाठ; यदि कोई निर्दिष्ट नहीं है तो क्लिपबोर्ड का उपयोग किया जाता है"
 
-#: src/louper-application.c:51
+#: src/louper-application.c:41
 msgid "TEXT"
 msgstr ""
 
@@ -88,7 +85,7 @@ msgstr ""
 #. John Doe
 #. John Doe <john-doe@example.com>
 #. John Doe https://example.com
-#: src/louper-application.c:85
+#: src/louper-application.c:75
 msgid "translator-credits"
 msgstr ""
 
@@ -116,6 +113,9 @@ msgstr "Louper"
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
 msgstr ""
+
+#~ msgid "Keep the app window open when unfocused"
+#~ msgstr "विकेन्द्रित होने पर ऐप खिड़की को खुला रखें"
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "आप जो पढ़ना चाहते हैं उसे जूम करें"
