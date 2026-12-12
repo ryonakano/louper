@@ -47,6 +47,19 @@ appstream_file = i18n.merge_file(
   install_dir: get_option('datadir') / 'metainfo',
 )
 
+gschema_conf = configuration_data()
+gschema_conf.set('APP_ID', app_id)
+gschema_file = configure_file(
+  input: 'louper.gschema.xml.in',
+  output: '@0@.gschema.xml'.format(app_id),
+  configuration: gschema_conf,
+)
+
+install_data(
+  gschema_file,
+  install_dir: get_option('datadir') / 'glib-2.0' / 'schemas',
+)
+
 # Test definitions
 desktop_utils = find_program('desktop-file-validate', required: false)
 if desktop_utils.found()
@@ -57,4 +70,10 @@ appstreamcli = find_program('appstreamcli', required: false, disabler: true)
 test('Validate appstream file',
   appstreamcli,
   args: ['validate', '--no-net', '--explain', appstream_file],
+)
+
+compile_schemas = find_program('glib-compile-schemas', required: false, disabler: true)
+test('Validate schema file',
+  compile_schemas,
+  args: ['--strict', '--dry-run', meson.current_source_dir()],
 )

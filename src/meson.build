@@ -10,6 +10,7 @@ config_file = configure_file(
 sources = files(
   'main.c',
   'louper-application.c',
+  'louper-convert.c',
   'louper-main-window.c',
   'louper-util.c',
 )
