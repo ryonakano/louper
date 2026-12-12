@@ -1,11 +1,11 @@
-# Hindi translations for com.github.ryonakano.louper.
+# Hindi translations for io.github.ryonakano.louper.
 # Copyright (C) 2021-2026 Ryo Nakano
-# This file is distributed under the same license as the com.github.ryonakano.louper package.
+# This file is distributed under the same license as the io.github.ryonakano.louper package.
 # Scrambled777 <weblate.scrambled777@simplelogin.com>, 2024.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2024.
 msgid ""
 msgstr ""
-"Project-Id-Version: com.github.ryonakano.louper\n"
+"Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-07 22:01+0900\n"
 "PO-Revision-Date: 2024-05-14 01:56+0000\n"

@@ -23,4 +23,4 @@ jobs:
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          args: --never-fork --update com.github.ryonakano.louper.yml
+          args: --never-fork --update io.github.ryonakano.louper.yml

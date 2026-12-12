@@ -1,12 +1,12 @@
-# German translations for com.github.ryonakano.louper.
+# German translations for io.github.ryonakano.louper.
 # Copyright (C) 2021-2026 Ryo Nakano
-# This file is distributed under the same license as the com.github.ryonakano.louper package.
+# This file is distributed under the same license as the io.github.ryonakano.louper package.
 # J. Lavoie <j.lavoie@net-c.ca>, 2022.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2024.
 # FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: com.github.ryonakano.louper\n"
+"Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-07 22:01+0900\n"
 "PO-Revision-Date: 2026-12-06 23:51+0000\n"

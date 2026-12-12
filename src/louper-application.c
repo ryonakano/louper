@@ -155,7 +155,7 @@ LouperApplication *
 louper_application_new (void)
 {
     return g_object_new (LOUPER_TYPE_APPLICATION,
-                         "application-id", "com.github.ryonakano.louper",
+                         "application-id", "io.github.ryonakano.louper",
                          "flags", G_APPLICATION_DEFAULT_FLAGS,
                          nullptr);
 }
