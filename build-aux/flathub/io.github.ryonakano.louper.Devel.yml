@@ -1,0 +1,18 @@
+id: io.github.ryonakano.louper.Devel
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: io.github.ryonakano.louper.Devel
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+modules:
+  - name: louper
+    buildsystem: meson
+    config-opts:
+      - -Ddevelopment=true
+    sources:
+      - type: dir
+        path: ../../
