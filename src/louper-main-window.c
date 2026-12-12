@@ -143,8 +143,8 @@ notify_is_active_cb (GtkWindow  *window,
     }
 
     /*
-     * When the window get focused, update the label with the specified text or clipboard content.
-     * NOTE: The reason to update the label after the window get focused is that
+     * When the window gets focused, update the label with the specified text or clipboard content.
+     * NOTE: The reason to update the label after the window gets focused is that
      * getting clipboard content is not allowed until that happens on Wayland.
      * See https://gitlab.gnome.org/GNOME/gtk/-/issues/1874#note_509304
      */
