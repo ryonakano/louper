@@ -39,10 +39,22 @@ appstream_file_in = configure_file(
   configuration: appstream_conf,
 )
 
-i18n.merge_file(
+appstream_file = i18n.merge_file(
   input: appstream_file_in,
   output: '@0@.metainfo.xml'.format(app_id),
   po_dir: meson.project_source_root() / 'po',
   install: true,
   install_dir: get_option('datadir') / 'metainfo',
+)
+
+# Test definitions
+desktop_utils = find_program('desktop-file-validate', required: false)
+if desktop_utils.found()
+  test('Validate desktop file', desktop_utils, args: [desktop_file])
+endif
+
+appstreamcli = find_program('appstreamcli', required: false, disabler: true)
+test('Validate appstream file',
+  appstreamcli,
+  args: ['validate', '--no-net', '--explain', appstream_file],
 )
