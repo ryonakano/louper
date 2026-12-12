@@ -10,7 +10,7 @@ Select the text you want to magnify and just launch the app! The app shows the s
 Other features include:
 
 * Select some part of the magnified text and press Ctrl+C or perform secondary click to copy it
-* Press Esc or Ctrl+Q or unfocus the window to close the app
+* Press Esc or Ctrl+Q to close the app
 
 ## Installation
 ### From AppCenter (Recommended)
@@ -68,7 +68,7 @@ io.github.ryonakano.louper
 1. Select some text
 2. Launch the app. The app shows the selected text in huge size
 3. Select some part of the magnified text and press `Ctrl+C` or perform secondary click to copy it
-4. Press `Esc`/`Ctrl+Q` or unfocus the window to close the app
+4. Press `Esc`/`Ctrl+Q` to close the app
 
 It is recommended to assign a shortcut key to launch the app for daily use:
 
@@ -81,7 +81,6 @@ It is recommended to assign a shortcut key to launch the app for daily use:
 You can also use the following command line options:
 
 ```
--k, --keep-open            Keep the app window open when unfocused
 -t, --text=TEXT            The text to zoom in; the clipboard is used if none specified
 ```
 
