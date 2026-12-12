@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-07 22:01+0900\n"
+"POT-Creation-Date: 2026-12-12 19:27+0900\n"
 "PO-Revision-Date: 2026-06-25 18:01+0000\n"
 "Last-Translator: Димко <Dymkovych@proton.me>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/rosp/louper/uk/"
@@ -20,19 +20,19 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 2026.7.dev0\n"
 
-#: data/louper.desktop.in:2
-msgid "Louper"
-msgstr "Louper"
+#: data/louper.desktop.in.in:2
+msgid "@APP_NAME@"
+msgstr ""
 
-#: data/louper.desktop.in:3
+#: data/louper.desktop.in.in:3
 msgid "Text Magnification App"
 msgstr "Застосунок для збільшення тексту"
 
-#: data/louper.desktop.in:4 data/louper.metainfo.xml.in.in:11
+#: data/louper.desktop.in.in:4 data/louper.metainfo.xml.in.in:11
 msgid "Magnify the selected text"
 msgstr "Збільшення вибраного тексту"
 
-#: data/louper.desktop.in:10
+#: data/louper.desktop.in.in:10
 msgid "Zoom;Copy;"
 msgstr "Збільшити;Копіювати;Zoom;Copy;"
 
@@ -68,20 +68,40 @@ msgstr ""
 "застосунок"
 
 #: data/louper.metainfo.xml.in.in:30
-msgid "Zoom in what you like to read"
-msgstr "Збільшуйте те, що вам подобається читати"
+msgid "App window in the light mode"
+msgstr ""
 
-#: src/louper-application.c:31
+#: data/louper.metainfo.xml.in.in:35
+msgid "App window in the dark mode"
+msgstr ""
+
+#: src/louper-application.c:41
 msgid "Keep the app window open when unfocused"
 msgstr "Лишати вікно застосунку відкритим, коли воно не в фокусі"
 
-#: src/louper-application.c:35
+#: src/louper-application.c:50
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr "Текст для збільшення; якщо не вказано, використовується буфер обміну"
 
-#: src/louper-application.c:35
+#: src/louper-application.c:51
 msgid "TEXT"
 msgstr "ТЕКСТ"
+
+#. TRANSLATORS: A newline-separated list of translators. Don't translate literally.
+#. You can optionally add your name if you want, plus you may add your email address or website.
+#. e.g.:
+#. John Doe
+#. John Doe <john-doe@example.com>
+#. John Doe https://example.com
+#: src/louper-application.c:85
+msgid "translator-credits"
+msgstr ""
+
+#~ msgid "Louper"
+#~ msgstr "Louper"
+
+#~ msgid "Zoom in what you like to read"
+#~ msgstr "Збільшуйте те, що вам подобається читати"
 
 #~ msgid "Ryo Nakano"
 #~ msgstr "Ryo Nakano"

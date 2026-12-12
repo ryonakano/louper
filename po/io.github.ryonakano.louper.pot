@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 18:46+0900\n"
+"POT-Creation-Date: 2026-12-12 19:27+0900\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,7 +58,11 @@ msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
 msgstr ""
 
 #: data/louper.metainfo.xml.in.in:30
-msgid "Zoom in what you like to read"
+msgid "App window in the light mode"
+msgstr ""
+
+#: data/louper.metainfo.xml.in.in:35
+msgid "App window in the dark mode"
 msgstr ""
 
 #: src/louper-application.c:41

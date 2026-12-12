@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-07 22:01+0900\n"
+"POT-Creation-Date: 2026-12-12 19:27+0900\n"
 "PO-Revision-Date: 2023-07-02 13:48+0000\n"
 "Last-Translator: albanobattistella <albano_battistella@hotmail.com>\n"
 "Language-Team: Italian <https://hosted.weblate.org/projects/rosp/louper/it/"
@@ -18,19 +18,19 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.0-dev\n"
 
-#: data/louper.desktop.in:2
-msgid "Louper"
-msgstr "Louper"
+#: data/louper.desktop.in.in:2
+msgid "@APP_NAME@"
+msgstr ""
 
-#: data/louper.desktop.in:3
+#: data/louper.desktop.in.in:3
 msgid "Text Magnification App"
 msgstr "App di ingrandimento del testo"
 
-#: data/louper.desktop.in:4 data/louper.metainfo.xml.in.in:11
+#: data/louper.desktop.in.in:4 data/louper.metainfo.xml.in.in:11
 msgid "Magnify the selected text"
 msgstr "Ingrandisci il testo selezionato"
 
-#: data/louper.desktop.in:10
+#: data/louper.desktop.in.in:10
 msgid "Zoom;Copy;"
 msgstr "Zoom;Copia;"
 
@@ -65,20 +65,40 @@ msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
 msgstr "Premi Esc o Ctrl+Q o sfoca la finestra per chiudere l'app"
 
 #: data/louper.metainfo.xml.in.in:30
-msgid "Zoom in what you like to read"
-msgstr "Ingrandisci ciò che ti piace leggere"
+msgid "App window in the light mode"
+msgstr ""
 
-#: src/louper-application.c:31
+#: data/louper.metainfo.xml.in.in:35
+msgid "App window in the dark mode"
+msgstr ""
+
+#: src/louper-application.c:41
 msgid "Keep the app window open when unfocused"
 msgstr "Mantieni aperta la finestra dell'app quando è sfuocata"
 
-#: src/louper-application.c:35
+#: src/louper-application.c:50
 msgid "The text to zoom in; the clipboard is used if none specified"
 msgstr "Il testo da ingrandire; gli appunti vengono usati se non specificato"
 
-#: src/louper-application.c:35
+#: src/louper-application.c:51
 msgid "TEXT"
 msgstr ""
+
+#. TRANSLATORS: A newline-separated list of translators. Don't translate literally.
+#. You can optionally add your name if you want, plus you may add your email address or website.
+#. e.g.:
+#. John Doe
+#. John Doe <john-doe@example.com>
+#. John Doe https://example.com
+#: src/louper-application.c:85
+msgid "translator-credits"
+msgstr ""
+
+#~ msgid "Louper"
+#~ msgstr "Louper"
+
+#~ msgid "Zoom in what you like to read"
+#~ msgstr "Ingrandisci ciò che ti piace leggere"
 
 #~ msgid "Ryo Nakano"
 #~ msgstr "Ryo Nakano"
