@@ -11,7 +11,6 @@ struct _LouperMainWindow {
     AdwApplicationWindow        parent_instance;
 
     const char                 *text;
-    gboolean                    is_label_updated;
 
     GMenu                      *main_menu;
     GtkWidget                  *magnified_label;
@@ -143,13 +142,6 @@ notify_is_active_cb (GtkWindow  *window,
         return;
     }
 
-    if (self->is_label_updated) {
-        // Do nothing if the label text is already set.
-        return;
-    }
-
-    self->is_label_updated = TRUE;
-
     /*
      * When the window get focused, update the label with the specified text or clipboard content.
      * NOTE: The reason to update the label after the window get focused is that
@@ -188,7 +180,6 @@ louper_main_window_init (LouperMainWindow *self)
     g_autoptr(GtkCssProvider) cssprovider = nullptr;
 
     self->text = nullptr;
-    self->is_label_updated = FALSE;
 
     gtk_widget_init_template (GTK_WIDGET (self));
 
