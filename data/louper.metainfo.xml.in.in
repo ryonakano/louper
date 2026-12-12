@@ -65,7 +65,7 @@
     even if translators translated all of them, which is not worthy.
   -->
   <releases>
-    <release version="3.1.1" date="2026-12-13" urgency="low">
+    <release version="3.2.0" date="2026-12-13" urgency="low">
       <description translate="no">
         <p>
           Drop unfocus-to-close feature, update the label text every time when the window gets focused instead
