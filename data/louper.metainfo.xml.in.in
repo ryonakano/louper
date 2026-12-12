@@ -48,7 +48,7 @@
   <url type="bugtracker">https://github.com/ryonakano/louper/issues</url>
   <url type="help">https://github.com/ryonakano/louper/discussions</url>
   <url type="vcs-browser">https://github.com/ryonakano/louper</url>
-  <url type="translate">https://hosted.weblate.org/projects/rosp</url>
+  <url type="translate">https://hosted.weblate.org/engage/rosp/</url>
 
   <developer id="io.github.ryonakano">
     <name translate="no">Ryo Nakano</name>
@@ -100,9 +100,9 @@
         <p>
           Bugfixes:
         </p>
-        <li>
+        <ul>
           <li>Fix multiple memory leaks</li>
-        </li>
+        </ul>
       </description>
     </release>
 
