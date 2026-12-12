@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 22:48+0900\n"
-"PO-Revision-Date: 2026-12-12 13:49+0000\n"
-"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
+"PO-Revision-Date: 2026-12-12 13:50+0000\n"
+"Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/rosp/louper/ja/>"
 "\n"
 "Language: ja\n"
@@ -97,28 +97,27 @@ msgstr "Ryo Nakano <ryonakaknock3@gmail.com>"
 
 #: src/louper-main-window.blp:11
 msgid "_Style"
-msgstr ""
+msgstr "スタイル(_S)"
 
 #: src/louper-main-window.blp:14
 msgid "S_ystem"
-msgstr ""
+msgstr "システム(_Y)"
 
 #: src/louper-main-window.blp:19
 msgid "_Light"
-msgstr ""
+msgstr "ライト(_L)"
 
 #: src/louper-main-window.blp:24
 msgid "_Dark"
-msgstr ""
+msgstr "ダーク(_D)"
 
 #: src/louper-main-window.blp:31
-#, fuzzy
 msgid "_About Louper"
-msgstr "Louper"
+msgstr "Louper について(_A)"
 
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
-msgstr ""
+msgstr "メインメニュー"
 
 #~ msgid "Zoom in what you like to read"
 #~ msgstr "読みたいテキストを拡大します"
