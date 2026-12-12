@@ -14,7 +14,7 @@ Other features include:
 ### From AppCenter (Recommended)
 Click the button to get Louper on AppCenter if you're on elementary OS:
 
-[![Get it on AppCenter](https://appcenter.elementary.io/badge.svg)](https://appcenter.elementary.io/com.github.ryonakano.louper)
+[![Get it on AppCenter](https://appcenter.elementary.io/badge.svg)](https://appcenter.elementary.io/io.github.ryonakano.louper)
 
 ### From Community Packages
 Community packages maintained by volunteers are also available on some distributions:
@@ -33,8 +33,8 @@ flatpak remote-add --user --if-not-exists appcenter https://flatpak.elementary.i
 To build and install, use `flatpak-builder`, then execute with `flatpak run`:
 
 ```
-flatpak-builder builddir --user --install --force-clean --install-deps-from=appcenter com.github.ryonakano.louper.yml
-flatpak run com.github.ryonakano.louper
+flatpak-builder builddir --user --install --force-clean --install-deps-from=appcenter io.github.ryonakano.louper.yml
+flatpak run io.github.ryonakano.louper
 ```
 
 ### From Source Code (Native)
@@ -55,11 +55,11 @@ meson setup builddir --prefix=/usr
 meson compile -C builddir
 ```
 
-To install, use `meson install`, then execute with `com.github.ryonakano.louper`:
+To install, use `meson install`, then execute with `io.github.ryonakano.louper`:
 
 ```bash
 meson install -C builddir
-com.github.ryonakano.louper
+io.github.ryonakano.louper
 ```
 
 ## Usage
@@ -72,7 +72,7 @@ It is recommended to assign a shortcut key to launch the app for daily use:
 
 1. Go to **System Settings→Keyboard→Shortcuts→Custom**
 2. Click the `+ Add Shortcut` button at the bottom of the right pane
-3. Set `flatpak run com.github.ryonakano.louper` as a triggered command
+3. Set `flatpak run io.github.ryonakano.louper` as a triggered command
 
 ![assign shortcut](data/assign-shortcut.png)
 

@@ -1,10 +1,10 @@
-# Japanese translations for com.github.ryonakano.louper.
+# Japanese translations for io.github.ryonakano.louper.
 # Copyright (C) 2021-2026 Ryo Nakano
-# This file is distributed under the same license as the com.github.ryonakano.louper package.
+# This file is distributed under the same license as the io.github.ryonakano.louper package.
 # Ryo Nakano <ryonakaknock3@gmail.com>, 2021, 2022, 2024, 2026.
 msgid ""
 msgstr ""
-"Project-Id-Version: com.github.ryonakano.louper\n"
+"Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-07 22:01+0900\n"
 "PO-Revision-Date: 2026-06-01 07:01+0000\n"

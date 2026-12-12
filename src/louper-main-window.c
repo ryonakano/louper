@@ -171,7 +171,7 @@ louper_main_window_class_init (LouperMainWindowClass *klass)
 
     widget_class->state_flags_changed = louper_main_window_state_flags_changed;
 
-    gtk_widget_class_set_template_from_resource (widget_class, "/com/github/ryonakano/louper/louper-main-window.ui");
+    gtk_widget_class_set_template_from_resource (widget_class, "/io/github/ryonakano/louper/louper-main-window.ui");
     gtk_widget_class_bind_template_child (widget_class, LouperMainWindow, magnified_label);
     gtk_widget_class_bind_template_callback (widget_class, notify_is_active_cb);
 
@@ -196,7 +196,7 @@ louper_main_window_init (LouperMainWindow *self)
     calculate_size (self, display);
 
     cssprovider = gtk_css_provider_new ();
-    gtk_css_provider_load_from_resource (cssprovider, "/com/github/ryonakano/louper/Application.css");
+    gtk_css_provider_load_from_resource (cssprovider, "/io/github/ryonakano/louper/Application.css");
     gtk_style_context_add_provider_for_display (display, GTK_STYLE_PROVIDER (cssprovider),
                                                 GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 }

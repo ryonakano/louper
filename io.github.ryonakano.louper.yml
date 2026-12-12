@@ -1,8 +1,8 @@
-id: com.github.ryonakano.louper
+id: io.github.ryonakano.louper
 runtime: io.elementary.Platform
 runtime-version: '9.1'
 sdk: io.elementary.Sdk
-command: com.github.ryonakano.louper
+command: io.github.ryonakano.louper
 finish-args:
   - --share=ipc
   - --socket=wayland

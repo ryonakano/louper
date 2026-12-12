@@ -1,5 +1,5 @@
 project(
-  'com.github.ryonakano.louper',
+  'io.github.ryonakano.louper',
   'c',
   version: '3.0.2',
   meson_version: '>= 0.57.0',

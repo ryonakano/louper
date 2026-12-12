@@ -16,7 +16,7 @@
     - Bump `version` in `meson.build`  
     ```meson
     project(
-      'com.github.ryonakano.louper',
+      'io.github.ryonakano.louper',
       'c',
       version: '3.0.0',
     ```
@@ -28,9 +28,9 @@
 ## Work in AppCenter Review Repository
 - Repository URL: https://github.com/elementary/appcenter-reviews
 - Fork the repository if you don't have write access to it
-- Create a new branch named `com.github.ryonakano.louper-X.Y.Z` from latest `origin/main`
+- Create a new branch named `io.github.ryonakano.louper-X.Y.Z` from latest `origin/main`
 - Create a pull request with the following changes and await for review approval and merge
-    - Change `commit` and `version` in the `applications/com.github.ryonakano.louper.json`
+    - Change `commit` and `version` in the `applications/io.github.ryonakano.louper.json`
         - `commit` should be the release commit just we published on the project repository
         - `version` for the relase version
 - The new release should be available on AppCenter after some time
