@@ -4,13 +4,14 @@
 # Hugo Carvalho <hugokarvalho@hotmail.com>, 2022.
 # ssantos <ssantos@web.de>, 2022, 2026.
 # Rui Barbosa <rpinhobarbosa@gmail.com>, 2023.
+# Fill read-only add-on <noreply-addon-fill@weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-12 22:48+0900\n"
-"PO-Revision-Date: 2026-06-06 18:01+0000\n"
-"Last-Translator: ssantos <ssantos@web.de>\n"
+"PO-Revision-Date: 2026-12-12 13:49+0000\n"
+"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
 "Language-Team: Portuguese <https://hosted.weblate.org/projects/rosp/louper/"
 "pt/>\n"
 "Language: pt\n"
@@ -18,11 +19,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.6\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/louper.desktop.in.in:2
 msgid "@APP_NAME@"
-msgstr ""
+msgstr "@APP_NAME@"
 
 #: data/louper.desktop.in.in:3
 msgid "Text Magnification App"
