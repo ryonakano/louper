@@ -2,21 +2,22 @@
 # Copyright (C) 2021-2026 Ryo Nakano
 # This file is distributed under the same license as the io.github.ryonakano.louper package.
 # Ryo Nakano <ryonakaknock3@gmail.com>, 2021, 2022, 2024, 2026.
+# Anonymous <anonymous@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-07-07 22:01+0900\n"
-"PO-Revision-Date: 2026-06-01 07:01+0000\n"
-"Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
-"Language-Team: Japanese <https://hosted.weblate.org/projects/rosp/louper/ja/"
-">\n"
+"PO-Revision-Date: 2026-12-12 10:00+0000\n"
+"Last-Translator: Anonymous <anonymous@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Japanese <https://hosted.weblate.org/projects/rosp/louper/ja/>"
+"\n"
 "Language: ja\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: data/louper.desktop.in:2
 msgid "Louper"
@@ -55,13 +56,12 @@ msgid ""
 "Select some part of the magnified text and press Ctrl+C or perform secondary "
 "click to copy it"
 msgstr ""
-"拡大したテキストの一部を選択して Ctrl+C キーを押すか副クリックすることで、コ"
-"ピーできます"
+"拡大したテキストの一部を選択して Ctrl+C キーを押すか副クリックすることで、"
+"コピーできます"
 
 #: data/louper.metainfo.xml.in.in:24
 msgid "Press Esc or Ctrl+Q or unfocus the window to close the app"
-msgstr ""
-"Esc/Ctrl+Q キーを押すかウィンドウを非アクティブにすると、アプリを終了します"
+msgstr "Esc/Ctrl+Q キーを押すかウィンドウを非アクティブにすると、アプリを終了します"
 
 #: data/louper.metainfo.xml.in.in:30
 msgid "Zoom in what you like to read"
