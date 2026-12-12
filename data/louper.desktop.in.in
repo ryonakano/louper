@@ -1,10 +1,10 @@
 [Desktop Entry]
-Name=Louper
+Name=@APP_NAME@
 GenericName=Text Magnification App
 Comment=Magnify the selected text
 Categories=Utility;TextTools;Accessibility;
-Exec=io.github.ryonakano.louper
-Icon=io.github.ryonakano.louper
+Exec=@APP_ID@
+Icon=@APP_ID@
 Terminal=false
 Type=Application
 Keywords=Zoom;Copy;

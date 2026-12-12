@@ -3,13 +3,23 @@ icon_sizes = ['16', '24', '32', '48', '64', '128']
 foreach i : icon_sizes
   install_data(
     'icons' / i / meson.project_name() + '.png',
+    rename: app_id + '.png',
     install_dir: get_option('datadir') / 'icons' / 'hicolor' / i + 'x' + i / 'apps',
   )
 endforeach
 
-i18n.merge_file(
-  input: 'louper.desktop.in',
-  output: meson.project_name() + '.desktop',
+desktop_conf = configuration_data()
+desktop_conf.set('APP_NAME', app_name)
+desktop_conf.set('APP_ID', app_id)
+desktop_file_in = configure_file(
+  input: 'louper.desktop.in.in',
+  output: '@0@.desktop.in'.format(app_id),
+  configuration: desktop_conf,
+)
+
+desktop_file = i18n.merge_file(
+  input: desktop_file_in,
+  output: '@0@.desktop'.format(app_id),
   po_dir: meson.project_source_root() / 'po',
   type: 'desktop',
   install: true,
@@ -17,16 +27,19 @@ i18n.merge_file(
 )
 
 appstream_conf = configuration_data()
+appstream_conf.set('APP_NAME', app_name)
+appstream_conf.set('APP_ID', app_id)
+appstream_conf.set('GETTEXT_PACKAGE', meson.project_name())
 appstream_conf.set('VERSION', meson.project_version())
 appstream_file_in = configure_file(
   input: 'louper.metainfo.xml.in.in',
-  output: meson.project_name() + '.metainfo.xml.in',
+  output: '@0@.metainfo.xml.in'.format(app_id),
   configuration: appstream_conf,
 )
 
 i18n.merge_file(
   input: appstream_file_in,
-  output: '@BASENAME@',
+  output: '@0@.metainfo.xml'.format(app_id),
   po_dir: meson.project_source_root() / 'po',
   install: true,
   install_dir: get_option('datadir') / 'metainfo',
