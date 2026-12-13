@@ -4,7 +4,7 @@ on: [pull_request]
 
 jobs:
   flatpak:
-    name: Flatpak
+    name: Flatpak (${{ matrix.arch }}, ${{ matrix.repository-name }})
     runs-on: ${{ matrix.runs-on }}
 
     strategy:
@@ -12,13 +12,29 @@ jobs:
         include:
           - arch: x86_64
             runs-on: ubuntu-latest
+            container-image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+            repository-name: flathub
+            repository-url: https://flathub.org/repo/flathub.flatpakrepo
           - arch: aarch64
             runs-on: ubuntu-24.04-arm
+            container-image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+            repository-name: flathub
+            repository-url: https://flathub.org/repo/flathub.flatpakrepo
+          - arch: x86_64
+            runs-on: ubuntu-latest
+            container-image: ghcr.io/elementary/flatpak-platform/runtime:9.1-x86_64
+            repository-name: appcenter
+            repository-url: https://flatpak.elementary.io/repo.flatpakrepo
+          - arch: aarch64
+            runs-on: ubuntu-24.04-arm
+            container-image: ghcr.io/elementary/flatpak-platform/runtime:9.1-aarch64
+            repository-name: appcenter
+            repository-url: https://flatpak.elementary.io/repo.flatpakrepo
       # Don't fail the whole workflow if one architecture fails
       fail-fast: false
 
     container:
-      image: ghcr.io/elementary/flatpak-platform/runtime:9.1-${{ matrix.arch }}
+      image: ${{ matrix.container-image }}
       options: --privileged
 
     steps:
@@ -28,12 +44,12 @@ jobs:
       - name: Build
         uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
-          bundle: louper.flatpak
-          manifest-path: build-aux/appcenter/io.github.ryonakano.louper.Devel.yml
+          bundle: louper-${{ matrix.repository-name }}.flatpak
+          manifest-path: build-aux/${{ matrix.repository-name }}/io.github.ryonakano.louper.Devel.yml
           run-tests: true
-          repository-name: appcenter
-          repository-url: https://flatpak.elementary.io/repo.flatpakrepo
-          cache-key: "flatpak-builder-${{ github.sha }}"
+          repository-name: ${{ matrix.repository-name }}
+          repository-url: ${{ matrix.repository-url }}
+          cache-key: "flatpak-builder-${sha256(manifestPath)}-${{ github.sha }}"
           arch: ${{ matrix.arch }}
 
   lint:
