@@ -9,10 +9,10 @@ msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 08:36+0900\n"
-"PO-Revision-Date: 2026-12-12 13:49+0000\n"
-"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/rosp/louper/et/"
-">\n"
+"PO-Revision-Date: 2026-12-14 16:51+0000\n"
+"Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/rosp/louper/et/>"
+"\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -62,17 +62,16 @@ msgstr ""
 "Vali osa suurendatud tekstist ja Ctrl+C abil saad sellest osast koopia teha"
 
 #: data/louper.metainfo.xml.in.in:24
-#, fuzzy
 msgid "Press Esc or Ctrl+Q to close the app"
-msgstr "Fookuse eemaldamiseks ja rakenduse sulgemiseks vajuta Esc või Ctrl+Q"
+msgstr "Rakenduse sulgemiseks vajuta Esc või Ctrl+Q"
 
 #: data/louper.metainfo.xml.in.in:30
 msgid "App window in the light mode"
-msgstr ""
+msgstr "Heledas kujunduses rakenduse aken"
 
 #: data/louper.metainfo.xml.in.in:35
 msgid "App window in the dark mode"
-msgstr ""
+msgstr "Tumedas kujunduses rakenduse aken"
 
 #: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
@@ -90,32 +89,31 @@ msgstr "TEKST"
 #. John Doe https://example.com
 #: src/louper-application.c:75
 msgid "translator-credits"
-msgstr ""
+msgstr "Priit Jõerüüt 2026"
 
 #: src/louper-main-window.blp:11
 msgid "_Style"
-msgstr ""
+msgstr "_Stiil"
 
 #: src/louper-main-window.blp:14
 msgid "S_ystem"
-msgstr ""
+msgstr "S_üsteemi kujundus"
 
 #: src/louper-main-window.blp:19
 msgid "_Light"
-msgstr ""
+msgstr "_Hele kujundus"
 
 #: src/louper-main-window.blp:24
 msgid "_Dark"
-msgstr ""
+msgstr "_Tume kujundus"
 
 #: src/louper-main-window.blp:31
-#, fuzzy
 msgid "_About Louper"
-msgstr "Louper"
+msgstr "R_akenduse teave: Louper"
 
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
-msgstr ""
+msgstr "Põhimenüü"
 
 #~ msgid "Keep the app window open when unfocused"
 #~ msgstr "Hoia rakenduse aken avatuna ka siis, kui ta pole fookuses"
