@@ -1,7 +1,7 @@
 # Louper
-![App window in the light mode](data/screenshots/pantheon/screenshot-light.png#gh-light-mode-only)
+![App window in the light mode](data/screenshots/gnome/screenshot-light.png#gh-light-mode-only)
 
-![App window in the dark mode](data/screenshots/pantheon/screenshot-dark.png#gh-dark-mode-only)
+![App window in the dark mode](data/screenshots/gnome/screenshot-dark.png#gh-dark-mode-only)
 
 Louper is a text magnification app that helps you zoom the selected text.
 
@@ -13,8 +13,12 @@ Other features include:
 * Press Esc or Ctrl+Q to close the app
 
 ## Installation
-### From AppCenter (Recommended)
-Click the button to get Louper on AppCenter if you're on elementary OS:
+### From Flathub or AppCenter (Recommended)
+You can install Louper from Flathub:
+
+[![Get it on Flathub](https://flathub.org/api/badge?locale=en)](https://flathub.org/apps/io.github.ryonakano.louper)
+
+You should install Louper from AppCenter if you're on elementary OS. This build is optimized for elementary OS:
 
 [![Get it on AppCenter](https://appcenter.elementary.io/badge.svg)](https://appcenter.elementary.io/io.github.ryonakano.louper)
 
@@ -26,16 +30,16 @@ Community packages maintained by volunteers are also available on some distribut
 ### From Source Code (Flatpak)
 You'll need `flatpak` and `flatpak-builder` commands installed on your system.
 
-Run `flatpak remote-add` to add AppCenter remote for dependencies:
+Run `flatpak remote-add` to add Flathub remote for dependencies:
 
 ```
-flatpak remote-add --user --if-not-exists appcenter https://flatpak.elementary.io/repo.flatpakrepo
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
 To build and install, use `flatpak-builder`, then execute with `flatpak run`:
 
 ```
-flatpak-builder builddir --user --install --force-clean --install-deps-from=appcenter build-aux/appcenter/io.github.ryonakano.louper.Devel.yml
+flatpak-builder builddir --user --install --force-clean --install-deps-from=flathub build-aux/flathub/io.github.ryonakano.louper.Devel.yml
 flatpak run io.github.ryonakano.louper.Devel
 ```
 
@@ -104,7 +108,7 @@ Alternatively, you can fork this repository, edit the `*.po` files directly, and
 ### Propose Code Changes
 We accept changes to the source code through pull requests. Even a small typo fix is welcome.
 
-We follow [the coding style by elementary](https://docs.elementary.io/develop/writing-apps/code-style) and [its Human Interface Guidelines](https://docs.elementary.io/hig/). Try to respect them.
+We follow [the coding style by elementary](https://docs.elementary.io/develop/writing-apps/code-style). Try to respect them.
 
 > [!TIP]
 > Again, [the guideline by elementary](https://docs.elementary.io/contributor-guide/development/prepare-code-for-review) would be helpful here too.
