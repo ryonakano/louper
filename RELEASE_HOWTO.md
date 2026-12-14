@@ -34,3 +34,12 @@
         * `commit` should be the release commit just we published on the project repository
         * `version` for the relase version
 * The new release should be available on AppCenter after some time
+
+## Work in Flathub Repository
+* Repository URL: https://github.com/flathub/io.github.ryonakano.louper
+* Create a new branch named `release-X.Y.Z` from latest `origin/master`
+* Create a pull request with the following changes and merge it once the build succeeds
+    * Sync the content of the manifest file with the upstream except for the project module
+    * Change `tag` and `commit` of the project module in the manifest file
+        * These two parameters should point to the tag/revision that we published on the project repository
+* The new release should be available on Flathub after some time
