@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 08:36+0900\n"
-"PO-Revision-Date: 2026-12-12 13:49+0000\n"
-"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
+"PO-Revision-Date: 2026-12-15 19:51+0000\n"
+"Last-Translator: FasteryXD <fasteryxd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/rosp/louper/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -60,17 +60,16 @@ msgid ""
 msgstr "Textausschnitte per Strg+C oder Rechtsklick kopieren"
 
 #: data/louper.metainfo.xml.in.in:24
-#, fuzzy
 msgid "Press Esc or Ctrl+Q to close the app"
 msgstr "Programm per Esc, Strg+Q oder durch Verlassen des Fensters schließen"
 
 #: data/louper.metainfo.xml.in.in:30
 msgid "App window in the light mode"
-msgstr ""
+msgstr "Helles Erscheinungsbild"
 
 #: data/louper.metainfo.xml.in.in:35
 msgid "App window in the dark mode"
-msgstr ""
+msgstr "Dunkles Erscheinungsbild"
 
 #: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
@@ -90,32 +89,31 @@ msgstr "TEXT"
 #. John Doe https://example.com
 #: src/louper-application.c:75
 msgid "translator-credits"
-msgstr ""
+msgstr "FasteryXD"
 
 #: src/louper-main-window.blp:11
 msgid "_Style"
-msgstr ""
+msgstr "_Stil"
 
 #: src/louper-main-window.blp:14
 msgid "S_ystem"
-msgstr ""
+msgstr "S_ystem"
 
 #: src/louper-main-window.blp:19
 msgid "_Light"
-msgstr ""
+msgstr "_Hell"
 
 #: src/louper-main-window.blp:24
 msgid "_Dark"
-msgstr ""
+msgstr "_Dunkel"
 
 #: src/louper-main-window.blp:31
-#, fuzzy
 msgid "_About Louper"
-msgstr "Louper"
+msgstr "_Über Louper"
 
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
-msgstr ""
+msgstr "Hauptmenü"
 
 #~ msgid "Keep the app window open when unfocused"
 #~ msgstr "Offenhaltung des Programmfensters auch bei fehlendem Fokus"
