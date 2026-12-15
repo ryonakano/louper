@@ -106,7 +106,7 @@ dependencies = [
   dependency('glib-2.0', version: '>= 2.74'),
   granite_dep,
   dependency('gtk4', version: '>= 4.12'),
-  dependency('libadwaita-1'),
+  dependency('libadwaita-1', version: '>= 1.8'),
 ]
 
 subdir('data')
