@@ -18,10 +18,13 @@ sources = files(
   'louper-util.c',
 )
 
+blp_sources = files(
+  'louper-main-window.blp',
+  'shortcuts-dialog.blp',
+)
+
 blueprints = custom_target('blueprints',
-  input: files(
-    'louper-main-window.blp',
-  ),
+  input: blp_sources,
   output: '.',
   command: [
     find_program('blueprint-compiler'),

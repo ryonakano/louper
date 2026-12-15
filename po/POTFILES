@@ -2,3 +2,4 @@ data/louper.desktop.in.in
 data/louper.metainfo.xml.in.in
 src/louper-application.c
 src/louper-main-window.blp
+src/shortcuts-dialog.blp
