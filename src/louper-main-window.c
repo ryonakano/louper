@@ -13,7 +13,7 @@ struct _LouperMainWindow {
     const char                 *text;
 
     GMenu                      *main_menu;
-    GtkWidget                  *magnified_label;
+    GtkWidget                  *magnified_text;
 };
 
 G_DEFINE_FINAL_TYPE (LouperMainWindow, louper_main_window, ADW_TYPE_APPLICATION_WINDOW)
@@ -90,7 +90,7 @@ read_text_cb (GObject      *source_object,
               void         *data)
 {
     GdkClipboard *clipboard = GDK_CLIPBOARD (source_object);
-    GtkLabel *label = GTK_LABEL (data);
+    GtkTextBuffer *buffer = GTK_TEXT_BUFFER (data);
     g_autofree char *text = nullptr;
     g_autoptr(GError) err = nullptr;
 
@@ -100,30 +100,30 @@ read_text_cb (GObject      *source_object,
         return;
     }
 
-    gtk_label_set_label (label, text);
+    gtk_text_buffer_set_text (buffer, text, -1);
 }
 
 static void
 load_clipboard (LouperMainWindow *self,
-                GtkLabel         *label_widget)
+                GtkTextBuffer    *buffer)
 {
     GdkClipboard *clipboard;
 
     clipboard = gtk_widget_get_primary_clipboard (GTK_WIDGET (self));
 
-    gdk_clipboard_read_text_async (clipboard, nullptr, read_text_cb, label_widget);
+    gdk_clipboard_read_text_async (clipboard, nullptr, read_text_cb, buffer);
 }
 
 static void
-update_label_text (LouperMainWindow *self,
-                   GtkLabel         *label_widget)
+update_text_buffer (LouperMainWindow *self,
+                    GtkTextBuffer    *buffer)
 {
     if (self->text) {
         // Set the text passed by the command line option if specified
-        gtk_label_set_label (label_widget, self->text);
+        gtk_text_buffer_set_text (buffer, self->text, -1);
     } else {
         // Otherwise set the text loaded from clipboard
-        load_clipboard (self, label_widget);
+        load_clipboard (self, buffer);
     }
 }
 
@@ -133,7 +133,7 @@ notify_is_active_cb (GtkWindow  *window,
                      void       *user_data)
 {
     LouperMainWindow *self = LOUPER_MAIN_WINDOW (window);
-    GtkLabel *magnified_label = GTK_LABEL (self->magnified_label);
+    GtkTextView *magnified_text = GTK_TEXT_VIEW (self->magnified_text);
     gboolean is_active;
 
     is_active = gtk_window_is_active (window);
@@ -143,12 +143,12 @@ notify_is_active_cb (GtkWindow  *window,
     }
 
     /*
-     * When the window gets focused, update the label with the specified text or clipboard content.
-     * NOTE: The reason to update the label after the window gets focused is that
+     * When the window gets focused, update the text buffer with the specified text or clipboard content.
+     * NOTE: The reason to update the text buffer after the window gets focused is that
      * getting clipboard content is not allowed until that happens on Wayland.
      * See https://gitlab.gnome.org/GNOME/gtk/-/issues/1874#note_509304
      */
-    update_label_text (self, magnified_label);
+    update_text_buffer (self, gtk_text_view_get_buffer (magnified_text));
 }
 
 static void
@@ -167,7 +167,7 @@ louper_main_window_class_init (LouperMainWindowClass *klass)
 
     gtk_widget_class_set_template_from_resource (widget_class, "/io/github/ryonakano/louper/louper-main-window.ui");
     gtk_widget_class_bind_template_child (widget_class, LouperMainWindow, main_menu);
-    gtk_widget_class_bind_template_child (widget_class, LouperMainWindow, magnified_label);
+    gtk_widget_class_bind_template_child (widget_class, LouperMainWindow, magnified_text);
     gtk_widget_class_bind_template_callback (widget_class, notify_is_active_cb);
 
     object_class->dispose = louper_main_window_dispose;

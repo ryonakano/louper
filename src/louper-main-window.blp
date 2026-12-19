@@ -58,13 +58,12 @@ template $LouperMainWindow : Adw.ApplicationWindow {
         }
 
         content: Gtk.ScrolledWindow {
-            Label magnified_label {
+            TextView magnified_text {
                 margin-top: 24;
                 margin-bottom: 24;
                 margin-start: 12;
                 margin-end: 12;
-                selectable: true;
-                wrap: true;
+                editable: false;
                 wrap-mode: word_char;
                 styles [
                     "magnified-text",
