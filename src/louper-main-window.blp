@@ -38,7 +38,6 @@ menu main_menu {
 }
 
 template $LouperMainWindow : Adw.ApplicationWindow {
-    resizable: false;
     title: "Louper";
 
     content: Adw.ToolbarView {
@@ -58,14 +57,13 @@ template $LouperMainWindow : Adw.ApplicationWindow {
             }
         }
 
-        content: Adw.Bin {
-            Label magnified_label {
+        content: Gtk.ScrolledWindow {
+            Gtk.TextView magnified_text {
                 margin-top: 24;
                 margin-bottom: 24;
                 margin-start: 12;
                 margin-end: 12;
-                selectable: true;
-                wrap: true;
+                editable: false;
                 wrap-mode: word_char;
                 styles [
                     "magnified-text",
