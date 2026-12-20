@@ -3,15 +3,17 @@
 # This file is distributed under the same license as the io.github.ryonakano.louper package.
 # albanobattistella <albano_battistella@hotmail.com>, 2021, 2022.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2026.
+# albanobattistella <albanobattistella@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: io.github.ryonakano.louper\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 08:36+0900\n"
-"PO-Revision-Date: 2026-12-12 13:49+0000\n"
-"Last-Translator: Fill read-only add-on <noreply-addon-fill@weblate.org>\n"
-"Language-Team: Italian <https://hosted.weblate.org/projects/rosp/louper/it/"
-">\n"
+"PO-Revision-Date: 2026-12-21 16:51+0000\n"
+"Last-Translator: albanobattistella "
+"<albanobattistella@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Italian <https://hosted.weblate.org/projects/rosp/louper/it/>"
+"\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -62,17 +64,16 @@ msgstr ""
 "secondario per copiarlo"
 
 #: data/louper.metainfo.xml.in.in:24
-#, fuzzy
 msgid "Press Esc or Ctrl+Q to close the app"
-msgstr "Premi Esc o Ctrl+Q o sfoca la finestra per chiudere l'app"
+msgstr "Premi Esc o Ctrl+Q per chiudere l'app"
 
 #: data/louper.metainfo.xml.in.in:30
 msgid "App window in the light mode"
-msgstr ""
+msgstr "Finestra dell'app in modalità chiara"
 
 #: data/louper.metainfo.xml.in.in:35
 msgid "App window in the dark mode"
-msgstr ""
+msgstr "Finestra dell'app in modalità scura"
 
 #: src/louper-application.c:40
 msgid "The text to zoom in; the clipboard is used if none specified"
@@ -80,7 +81,7 @@ msgstr "Il testo da ingrandire; gli appunti vengono usati se non specificato"
 
 #: src/louper-application.c:41
 msgid "TEXT"
-msgstr ""
+msgstr "TESTO"
 
 #. TRANSLATORS: A newline-separated list of translators. Don't translate literally.
 #. You can optionally add your name if you want, plus you may add your email address or website.
@@ -90,32 +91,31 @@ msgstr ""
 #. John Doe https://example.com
 #: src/louper-application.c:75
 msgid "translator-credits"
-msgstr ""
+msgstr "Albano Battistella <albanobattistella@gmail.com>"
 
 #: src/louper-main-window.blp:11
 msgid "_Style"
-msgstr ""
+msgstr "_Stile"
 
 #: src/louper-main-window.blp:14
 msgid "S_ystem"
-msgstr ""
+msgstr "S_istema"
 
 #: src/louper-main-window.blp:19
 msgid "_Light"
-msgstr ""
+msgstr "_Chiaro"
 
 #: src/louper-main-window.blp:24
 msgid "_Dark"
-msgstr ""
+msgstr "_Scuro"
 
 #: src/louper-main-window.blp:31
-#, fuzzy
 msgid "_About Louper"
-msgstr "Louper"
+msgstr "_Informazioni su Louper"
 
 #: src/louper-main-window.blp:50
 msgid "Main Menu"
-msgstr ""
+msgstr "Menu principale"
 
 #~ msgid "Keep the app window open when unfocused"
 #~ msgstr "Mantieni aperta la finestra dell'app quando è sfuocata"
