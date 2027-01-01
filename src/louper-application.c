@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2021-2026 Ryo Nakano <ryonakaknock3@gmail.com>
+ * SPDX-FileCopyrightText: 2021-2027 Ryo Nakano <ryonakaknock3@gmail.com>
  */
 
 #include "config.h"
@@ -63,7 +63,7 @@ on_about_activate (GSimpleAction *action,
 
     about_dialog = adw_about_dialog_new_from_appdata (RESOURCE_PREFIX "/" APP_ID ".metainfo.xml", nullptr);
     adw_about_dialog_set_version (ADW_ABOUT_DIALOG (about_dialog), APP_VERSION);
-    adw_about_dialog_set_copyright (ADW_ABOUT_DIALOG (about_dialog), "© 2021-2026 Ryo Nakano");
+    adw_about_dialog_set_copyright (ADW_ABOUT_DIALOG (about_dialog), "© 2021-2027 Ryo Nakano");
     adw_about_dialog_set_developers (ADW_ABOUT_DIALOG (about_dialog), developers);
     adw_about_dialog_set_artists (ADW_ABOUT_DIALOG (about_dialog), artists);
     ///TRANSLATORS: A newline-separated list of translators. Don't translate literally.

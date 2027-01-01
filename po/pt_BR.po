@@ -1,5 +1,5 @@
 # Portuguese (Brazil) translations for io.github.ryonakano.louper.
-# Copyright (C) 2021-2026 Ryo Nakano
+# Copyright (C) 2021-2027 Ryo Nakano
 # This file is distributed under the same license as the io.github.ryonakano.louper package.
 # John Peter Sa <johnppetersa@gmail.com>, 2025.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2025, 2026.

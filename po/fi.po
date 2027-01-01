@@ -1,5 +1,5 @@
 # Finnish translations for io.github.ryonakano.louper.
-# Copyright (C) 2021-2026 Ryo Nakano
+# Copyright (C) 2021-2027 Ryo Nakano
 # This file is distributed under the same license as the io.github.ryonakano.louper package.
 # Jiri Grönroos <jiri.gronroos@iki.fi>, 2023.
 # Fill read-only add-on <noreply-addon-fill@weblate.org>, 2024, 2026.

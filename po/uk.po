@@ -1,5 +1,5 @@
 # Ukrainian translations for io.github.ryonakano.louper.
-# Copyright (C) 2021-2026 Ryo Nakano
+# Copyright (C) 2021-2027 Ryo Nakano
 # This file is distributed under the same license as the io.github.ryonakano.louper package.
 # Ihor Hordiichuk <igor_ck@outlook.com>, 2022.
 # Димко <Dymkovych@proton.me>, 2026.
